@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 04 章 · 真突破、假突破与失败的假突破 — 价格行为交易手册</title>
+
+  <!-- 交易手册自动索引元数据 -->
+  <meta name="chapter-id" content="04-breakouts-and-failures">
+  <meta name="chapter-num" content="04">
+  <meta name="chapter-category" content="市场结构">
+  <meta name="chapter-title" content="真突破、假突破与失败的假突破">
+  <meta name="chapter-summary" content="拆解突破后的三种演化路径、识别多空双边被套陷阱，并建立 5 项盘中快速诊断与刻意练习体系。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #FFFFFF;
+      --bg-band: #F1F5F9;
+      --ink-primary: #0F172A;
+      --ink-body: #334155;
+      --ink-muted: #475569;
+      --border-hairline: #CBD5E1;
+      --accent-teal: #0F766E;
+      --accent-teal-dark: #0D4F4B;
+      --accent-teal-soft: #F0FDFA;
+      --accent-crimson: #B91C1C;
+      --accent-crimson-dark: #881313;
+      --accent-crimson-soft: #FEF2F2;
+      --pad-x: clamp(20px, 5vw, 72px);
+      --max-w: 1120px;
+      --font-display: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-body);
+      font-family: var(--font-body);
+      line-height: 1.72;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+
+    .mono-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* 顶部章节眉标 */
+    .chapter-topbar {
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+
+    .cat-tag {
+      color: var(--accent-teal);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* 12 栏 Hero 区域 */
+    .hero {
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .span-8 {
+      grid-column: span 8;
+    }
+
+    .span-4 {
+      grid-column: span 4;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 10px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-deck {
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: var(--ink-body);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .hero-metric {
+      border-left: 2px solid var(--accent-crimson);
+      padding: 4px 0 4px 22px;
+    }
+
+    .hero-metric-num {
+      font-family: var(--font-mono);
+      font-size: clamp(40px, 5vw, 54px);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--accent-crimson);
+      margin: 0 0 8px;
+    }
+
+    .hero-metric-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0 0 6px;
+    }
+
+    .hero-metric-note {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* 章节区块通用排版 */
+    section.block {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    section.block.no-border {
+      border-bottom: none;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-teal);
+      margin-right: 10px;
+      font-weight: 600;
+    }
+
+    .sec-hint {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* 交互式 SVG 结构图 */
+    .figure-wrap {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      padding: 18px 18px 14px;
+    }
+
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .schematic-svg .stage-col {
+      transition: opacity 0.22s ease;
+      cursor: pointer;
+    }
+
+    .schematic-svg:hover .stage-col {
+      opacity: 0.26;
+    }
+
+    .schematic-svg .stage-col:hover {
+      opacity: 1;
+    }
+
+    .figure-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    /* 四层核心框架 2 列网格 */
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 36px;
+    }
+
+    .layer-item {
+      border-top: 3px solid var(--accent-teal);
+      padding-top: 16px;
+    }
+
+    .layer-item.warn {
+      border-top-color: var(--accent-crimson);
+    }
+
+    .layer-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .layer-index {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-teal);
+    }
+
+    .layer-item.warn .layer-index {
+      color: var(--accent-crimson);
+    }
+
+    .layer-item h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .layer-item p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--ink-body);
+    }
+
+    .layer-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--ink-body);
+    }
+
+    .layer-list li {
+      margin-bottom: 6px;
+    }
+
+    .layer-list li strong {
+      color: var(--ink-primary);
+    }
+
+    /* 开放式无斑马纹表格 */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.open-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left;
+    }
+
+    table.open-table thead th {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      padding: 12px 14px 12px 0;
+      border-top: 2px solid var(--ink-primary);
+      border-bottom: 1px solid var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    table.open-table tbody td {
+      padding: 14px 14px 14px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--ink-body);
+    }
+
+    table.open-table tbody tr:last-child td {
+      border-bottom: 2px solid var(--ink-primary);
+    }
+
+    .cell-strong {
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .cell-trap {
+      color: var(--accent-crimson-dark);
+    }
+
+    .cell-action {
+      color: var(--accent-teal-dark);
+      font-weight: 500;
+    }
+
+    /* 全出血浅灰快速诊断带（全页唯一） */
+    .full-band {
+      background-color: var(--bg-band);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 44px 0;
+    }
+
+    .diag-list {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .diag-item {
+      display: grid;
+      grid-template-columns: 44px 1fr 120px;
+      gap: 16px;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .diag-num {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-teal);
+    }
+
+    .diag-q {
+      font-size: 15.5px;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .diag-sub {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .diag-ans {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .tier-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--ink-muted);
+      padding: 16px 18px;
+    }
+
+    .tier-card.low {
+      border-top-color: var(--accent-crimson);
+    }
+
+    .tier-card.mid {
+      border-top-color: var(--ink-muted);
+    }
+
+    .tier-card.high {
+      border-top-color: var(--accent-teal);
+    }
+
+    .tier-score {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .tier-card.low .tier-score { color: var(--accent-crimson); }
+    .tier-card.mid .tier-score { color: var(--ink-primary); }
+    .tier-card.high .tier-score { color: var(--accent-teal); }
+
+    .tier-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0 0 6px;
+    }
+
+    .tier-desc {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-body);
+      margin: 0;
+    }
+
+    /* 引语与来源注释 */
+    .pull-quote {
+      border-left: 4px solid var(--accent-teal);
+      padding: 6px 0 6px 24px;
+      margin: 0 0 32px;
+    }
+
+    .pull-quote p {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--ink-primary);
+      margin: 0 0 8px;
+    }
+
+    .pull-quote footer {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .source-note {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 18px;
+      line-height: 1.65;
+    }
+
+    .source-note strong {
+      color: var(--ink-primary);
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 860px) {
+      .span-8, .span-4 {
+        grid-column: span 12;
+      }
+      .hero-metric {
+        border-left: none;
+        border-top: 2px solid var(--accent-crimson);
+        padding: 16px 0 0;
+      }
+      .layer-grid,
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
+      .diag-item {
+        grid-template-columns: 36px 1fr;
+      }
+      .diag-ans {
+        grid-column: 2;
+        text-align: left;
+      }
+    }
+
+    /* A4 打印样式 */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 8mm;
+      }
+      body {
+        font-size: 13.5px;
+        line-height: 1.58;
+        color: #000000;
+      }
+      .container {
+        padding: 0 4mm;
+      }
+      .hero {
+        padding: 16px 0 14px;
+      }
+      section.block, .full-band {
+        padding: 18px 0;
+      }
+      .figure-wrap,
+      .layer-item,
+      table.open-table,
+      .tier-card,
+      .pull-quote {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .schematic-svg:hover .stage-col {
+        opacity: 1 !important;
+      }
+      .full-band {
+        background-color: #F8FAFC !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部眉标 -->
+  <header class="chapter-topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-meta">
+        <span class="mono-val">CH.04</span>
+        <span>·</span>
+        <span class="cat-tag">市场结构</span>
+        <span>·</span>
+        <span>价格行为交易手册</span>
+      </div>
+      <div class="mono-val">AL BROOKS PRICE ACTION SYSTEM</div>
+    </div>
+  </header>
+
+  <!-- Hero 区域：答案先行 -->
+  <section class="hero">
+    <div class="container">
+      <div class="grid-12">
+        <div class="span-8">
+          <p class="hero-kicker">Chapter 04 · Breakout Anatomy &amp; Market Inertia</p>
+          <h1>真突破、假突破与失败的假突破</h1>
+          <p class="hero-deck">
+            每一次突破都是市场试图从双向均衡（交易区间）切换到单向失衡（趋势）的博弈。区分真假突破的核心，不在于突破那一刻K线有多耀眼，而在于<strong>紧随其后的延续力度</strong>、<strong>回调是否回补缺口</strong>，以及<strong>哪一方交易者正在被迫止损</strong>。
+          </p>
+        </div>
+        <div class="span-4">
+          <div class="hero-metric">
+            <div class="hero-metric-num">80%</div>
+            <p class="hero-metric-label">交易区间突破的默认失败率</p>
+            <p class="hero-metric-note">
+              市场具有极强惰性：在未出现强实体延续K线与测量缺口前，假设绝大多数区间突破终将被拉回区间内部。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. 核心结构示意图 -->
+  <section class="block">
+    <div class="container">
+      <div class="sec-head">
+        <h2><span class="sec-num">01</span>突破后的三种演化路径示意图</h2>
+        <p class="sec-hint">鼠标悬停于任一路径可聚焦对比细节</p>
+      </div>
+
+      <figure class="figure-wrap" style="margin:0;">
+        <svg class="schematic-svg" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="真突破、假突破与失败的假突破结构对比图">
+          <!-- 背景网格与分隔线 -->
+          <rect x="0" y="0" width="720" height="400" fill="#FFFFFF" />
+          <line x1="240" y1="12" x2="240" y2="388" stroke="#CBD5E1" stroke-width="1" />
+          <line x1="480" y1="12" x2="480" y2="388" stroke="#CBD5E1" stroke-width="1" />
+
+          <!-- ==================== 路径 1：真突破与测量缺口 ==================== -->
+          <g class="stage-col">
+            <title>路径 01：真突破 — 强实体突破K线 + 强延续K线 + 浅幅回调保留测量缺口，确立始终入场方向</title>
+            <text x="16" y="28" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#0F766E">01 · 真突破与测量缺口</text>
+            <text x="16" y="46" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#475569">强实体 + 强延续 + 回调不破突破位</text>
+
+            <!-- 交易区间阴影 -->
+            <rect x="16" y="225" width="76" height="80" fill="#F1F5F9" />
+            <!-- 阻力/突破线 -->
+            <line x1="16" y1="225" x2="224" y2="225" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3" />
+            <text x="16" y="217" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#475569">区间阻力 / 突破线</text>
+
+            <!-- 区间内重叠K线 -->
+            <line x1="34" y1="242" x2="34" y2="280" stroke="#334155" stroke-width="1.5" />
+            <rect x="29" y="250" width="10" height="22" fill="#FFFFFF" stroke="#334155" stroke-width="1.5" />
+
+            <line x1="54" y1="238" x2="54" y2="286" stroke="#334155" stroke-width="1.5" />
+            <rect x="49" y="246" width="10" height="30" fill="#CBD5E1" stroke="#334155" stroke-width="1.5" />
+
+            <line x1="74" y1="230" x2="74" y2="266" stroke="#0F766E" stroke-width="1.5" />
+            <rect x="69" y="235" width="10" height="24" fill="#0F766E" />
+
+            <!-- 突破K线 (Breakout Bar) -->
+            <line x1="102" y1="158" x2="102" y2="240" stroke="#0F766E" stroke-width="1.8" />
+            <rect x="95" y="162" width="14" height="72" fill="#0F766E" />
+
+            <!-- 延续K线 (Follow-through Bar) -->
+            <line x1="126" y1="122" x2="126" y2="168" stroke="#0F766E" stroke-width="1.8" />
+            <rect x="119" y="126" width="14" height="36" fill="#0F766E" />
+
+            <!-- 测量缺口区域标注 -->
+            <rect x="138" y="178" width="84" height="47" fill="#F0FDFA" stroke="#0F766E" stroke-width="1" stroke-dasharray="3 2" />
+            <text x="144" y="200" font-family="Noto Sans SC, sans-serif" font-size="11.5" font-weight="600" fill="#0D4F4B">测量缺口</text>
+            <text x="144" y="216" font-family="Noto Sans SC, sans-serif" font-size="10.5" fill="#0F766E">未扫盈亏平衡止损</text>
+
+            <!-- 浅幅回调K线（1~2根） -->
+            <line x1="150" y1="134" x2="150" y2="178" stroke="#475569" stroke-width="1.5" />
+            <rect x="144" y="140" width="12" height="28" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+
+            <!-- 延续推进K线 -->
+            <line x1="174" y1="102" x2="174" y2="154" stroke="#0F766E" stroke-width="1.8" />
+            <rect x="168" y="106" width="12" height="42" fill="#0F766E" />
+
+            <line x1="198" y1="76" x2="198" y2="112" stroke="#0F766E" stroke-width="1.8" />
+            <rect x="192" y="80" width="12" height="28" fill="#0F766E" />
+
+            <!-- 标注箭头与文字 -->
+            <text x="86" y="106" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#0F766E">强延续确立</text>
+            <line x1="126" y1="112" x2="126" y2="120" stroke="#0F766E" stroke-width="1.2" />
+
+            <!-- 底部结论卡片 -->
+            <rect x="16" y="330" width="208" height="54" fill="#F0FDFA" stroke="#0F766E" stroke-width="1" />
+            <text x="26" y="351" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#0D4F4B">结论：进入始终入场多头</text>
+            <text x="26" y="371" font-family="Noto Sans SC, sans-serif" font-size="11.5" fill="#334155">顺势跟进或高1加仓，看 1 倍等距</text>
+          </g>
+
+          <!-- ==================== 路径 2：假突破（突破失败） ==================== -->
+          <g class="stage-col">
+            <title>路径 02：假突破 — 突破K线留长影线或缺乏延续，次根阴线迅速拉回区间内部，套牢追高多头</title>
+            <text x="256" y="28" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#B91C1C">02 · 假突破（突破失败）</text>
+            <text x="256" y="46" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#475569">长影拒涨 / 缺乏延续 / 迅速拉回区间</text>
+
+            <!-- 交易区间阴影 -->
+            <rect x="256" y="225" width="208" height="80" fill="#F1F5F9" />
+            <!-- 阻力线 -->
+            <line x1="256" y1="225" x2="464" y2="225" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3" />
+            <text x="256" y="217" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#475569">区间上沿（强阻力）</text>
+
+            <!-- 区间内K线 -->
+            <line x1="274" y1="246" x2="274" y2="286" stroke="#334155" stroke-width="1.5" />
+            <rect x="269" y="254" width="10" height="24" fill="#CBD5E1" stroke="#334155" stroke-width="1.5" />
+
+            <line x1="294" y1="240" x2="294" y2="278" stroke="#334155" stroke-width="1.5" />
+            <rect x="289" y="248" width="10" height="22" fill="#FFFFFF" stroke="#334155" stroke-width="1.5" />
+
+            <line x1="314" y1="232" x2="314" y2="268" stroke="#0F766E" stroke-width="1.5" />
+            <rect x="309" y="236" width="10" height="24" fill="#0F766E" />
+
+            <!-- 弱突破 / 高潮长上影K线 -->
+            <line x1="342" y1="154" x2="342" y2="240" stroke="#0F766E" stroke-width="1.8" />
+            <rect x="335" y="198" width="14" height="36" fill="#0F766E" />
+
+            <!-- 强空头反包K线（拉回区间内） -->
+            <line x1="368" y1="176" x2="368" y2="256" stroke="#B91C1C" stroke-width="1.8" />
+            <rect x="361" y="186" width="14" height="64" fill="#B91C1C" />
+
+            <!-- 追高多头被套标注 -->
+            <text x="310" y="136" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#B91C1C">长上影 + 次根反包</text>
+            <line x1="342" y1="142" x2="342" y2="150" stroke="#B91C1C" stroke-width="1.2" />
+            <line x1="368" y1="142" x2="368" y2="172" stroke="#B91C1C" stroke-width="1.2" />
+
+            <!-- 回归区间中线与下沿 -->
+            <line x1="394" y1="244" x2="394" y2="290" stroke="#B91C1C" stroke-width="1.8" />
+            <rect x="388" y="250" width="12" height="34" fill="#B91C1C" />
+
+            <line x1="420" y1="278" x2="420" y2="316" stroke="#B91C1C" stroke-width="1.8" />
+            <rect x="414" y="282" width="12" height="28" fill="#B91C1C" />
+
+            <text x="384" y="212" font-family="Noto Sans SC, sans-serif" font-size="11.5" font-weight="600" fill="#881313">追高多头被迫割肉</text>
+
+            <!-- 底部结论卡片 -->
+            <rect x="256" y="330" width="208" height="54" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1" />
+            <text x="266" y="351" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#881313">结论：区间磁力占优</text>
+            <text x="266" y="371" font-family="Noto Sans SC, sans-serif" font-size="11.5" fill="#334155">严禁追高，在反转K线下方做空回测</text>
+          </g>
+
+          <!-- ==================== 路径 3：失败的假突破（突破回调） ==================== -->
+          <g class="stage-col">
+            <title>路径 03：失败的假突破（突破回调）— 突破后 1~5 根K线短暂诱空回踩，随后恢复原方向，套住逆势空头</title>
+            <text x="496" y="28" font-family="Plus Jakarta Sans, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#0D4F4B">03 · 失败的假突破（突破回调）</text>
+            <text x="496" y="46" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#475569">诱空回踩失败 + 双边被套 = 高胜率买点</text>
+
+            <!-- 交易区间阴影 -->
+            <rect x="496" y="225" width="84" height="80" fill="#F1F5F9" />
+            <!-- 阻力/突破线 -->
+            <line x1="496" y1="225" x2="704" y2="225" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3" />
+            <text x="496" y="217" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#475569">突破位回踩测试</text>
+
+            <!-- 区间内K线 -->
+            <line x1="512" y1="246" x2="512" y2="286" stroke="#334155" stroke-width="1.5" />
+            <rect x="507" y="254" width="10" height="24" fill="#FFFFFF" stroke="#334155" stroke-width="1.5" />
+
+            <line x1="532" y1="234" x2="532" y2="272" stroke="#0F766E" stroke-width="1.5" />
+            <rect x="527" y="238" width="10" height="26" fill="#0F766E" />
+
+            <!-- 初次突破K线 -->
+            <line x1="558" y1="170" x2="558" y2="238" stroke="#0F766E" stroke-width="1.8" />
+            <rect x="551" y="174" width="14" height="60" fill="#0F766E" />
+
+            <!-- 看似假突破的回踩（1~2根K线） -->
+            <line x1="582" y1="184" x2="582" y2="234" stroke="#B91C1C" stroke-width="1.6" />
+            <rect x="576" y="190" width="12" height="38" fill="#B91C1C" />
+
+            <!-- 止跌信号K线（回踩失败） -->
+            <line x1="604" y1="204" x2="604" y2="236" stroke="#0F766E" stroke-width="1.6" />
+            <rect x="598" y="208" width="12" height="16" fill="#0F766E" />
+
+            <!-- 诱空回踩标注 -->
+            <text x="582" y="264" font-family="Noto Sans SC, sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">诱空回踩（1~5 根K线）</text>
+            <text x="582" y="280" font-family="Noto Sans SC, sans-serif" font-size="10.5" fill="#475569">摸顶空头入场即被套</text>
+            <line x1="594" y1="242" x2="594" y2="250" stroke="#B91C1C" stroke-width="1.2" />
+
+            <!-- 二次确认启动K线（Failed Failure） -->
+            <line x1="630" y1="142" x2="630" y2="212" stroke="#0F766E" stroke-width="2" />
+            <rect x="623" y="146" width="14" height="60" fill="#0F766E" />
+
+            <line x1="656" y1="106" x2="656" y2="152" stroke="#0F766E" stroke-width="1.8" />
+            <rect x="650" y="110" width="12" height="36" fill="#0F766E" />
+
+            <line x1="680" y1="76" x2="680" y2="114" stroke="#0F766E" stroke-width="1.8" />
+            <rect x="674" y="80" width="12" height="30" fill="#0F766E" />
+
+            <!-- 买点标注 -->
+            <text x="596" y="128" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#0F766E">二次确认买点 (BP)</text>
+            <line x1="630" y1="133" x2="630" y2="140" stroke="#0F766E" stroke-width="1.2" />
+
+            <!-- 底部结论卡片 -->
+            <rect x="496" y="330" width="208" height="54" fill="#F0FDFA" stroke="#0D4F4B" stroke-width="1" />
+            <text x="506" y="351" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#0D4F4B">结论：最高胜率顺势点</text>
+            <text x="506" y="371" font-family="Noto Sans SC, sans-serif" font-size="11.5" fill="#334155">多空双边被套/踏空，顺势爆发力极强</text>
+          </g>
+        </svg>
+        <figcaption class="figure-caption">
+          <span>图 4.1 · 突破的本质是单边动能与区间惰性的对抗（以向上突破为例，向下突破完全镜像对称）。</span>
+          <span class="mono-val">BP = Breakout Pullback</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02. 四层核心判断框架 -->
+  <section class="block">
+    <div class="container">
+      <div class="sec-head">
+        <h2><span class="sec-num">02</span>突破研判的四层核心框架</h2>
+        <p class="sec-hint">按顺序逐层过滤，拒绝情绪化追单</p>
+      </div>
+
+      <div class="layer-grid">
+        <article class="layer-item">
+          <div class="layer-header">
+            <span class="layer-index">01</span>
+            <h3>真突破的动能密码：迫切感与测量缺口</h3>
+          </div>
+          <p>
+            真正有效的突破必然伴随着强烈的单边“迫切感”——你想等回调上车，但市场连续数根K线毫不回头，彻底改变市场“始终入场（Always In）”方向。
+          </p>
+          <ul class="layer-list">
+            <li><strong>K线形态：</strong>突破K线为长实体趋势K线（光头光脚或极短影线），且在形成过程中回调幅度不到自身的 <span class="mono-val">1/4</span>。</li>
+            <li><strong>延续确认：</strong>突破后的 <span class="mono-val">2~3</span> 根K线同样为同向实体趋势K线，一口气逆转近期 <span class="mono-val">5~20</span> 根K线的收盘价。</li>
+            <li><strong>测量缺口：</strong>首次回调出现在突破后 <span class="mono-val">3</span> 根以上K线，仅持续 <span class="mono-val">1~2</span> 根K线，且未触及突破点（保留微型或结构性缺口，未扫盈亏平衡止损）。</li>
+          </ul>
+        </article>
+
+        <article class="layer-item warn">
+          <div class="layer-header">
+            <span class="layer-index">02</span>
+            <h3>假突破与市场惰性：警惕高潮与区间磁力</h3>
+          </div>
+          <p>
+            市场极度抗拒改变当前状态。在交易区间内，多空力量处于均衡，突破边缘的尝试往往是机构用来获取流动性的陷阱。
+          </p>
+          <ul class="layer-list">
+            <li><strong>次根即败：</strong>长趋势K线突破区间边界后，若下一根立即出现十字星、反向吞没或长影线，大概率在 <span class="mono-val">1~2</span> 根K线内拉回区间。</li>
+            <li><strong>耗竭高潮：</strong>当单边趋势已运行 <span class="mono-val">30</span> 根以上K线无深幅回调，此时出现的最长突破K线（或通道过靶）往往是最后一批追单者的恐慌高潮，而非新趋势起点。</li>
+            <li><strong>磁力回归：</strong>只要突破后重新跌回区间或通道内部，高概率至少回测区间中线，甚至测试区间另一端。</li>
+          </ul>
+        </article>
+
+        <article class="layer-item">
+          <div class="layer-header">
+            <span class="layer-index">03</span>
+            <h3>失败的假突破：双边被套造就极佳买点</h3>
+          </div>
+          <p>
+            当初次突破后的回调看似演变为“假突破”，但逆势方无法走出持续下跌，价格随即重启原突破方向时，便构成了<strong>失败的假突破（Failed Failure / 突破回调）</strong>。
+          </p>
+          <ul class="layer-list">
+            <li><strong>时间窗口：</strong>通常发生在初次突破后的 <span class="mono-val">1~5</span> 根K线内，回测幅度未超出前期数根K线范围，常表现为高点抬升或低点下降的精准测试。</li>
+            <li><strong>双边被套逻辑：</strong>第一次失败把早期追突破的止损盘洗出局（踏空）；第二次失败把赌假突破反转的逆势盘彻底套牢（被迫止损反手）。</li>
+            <li><strong>执行优势：</strong>相比直接追单，等待突破回调后的二次触发信号，止损更窄、胜率与盈亏比均显著提升。</li>
+          </ul>
+        </article>
+
+        <article class="layer-item warn">
+          <div class="layer-header">
+            <span class="layer-index">04</span>
+            <h3>力度对比法则：多空博弈的终极裁判</h3>
+          </div>
+          <p>
+            突破、假突破与突破回调三者动态转化，不存在非黑即白的静态模板。盘中唯一客观的裁判，是<strong>对比突破波段与反向测试波段的实体力度</strong>。
+          </p>
+          <ul class="layer-list">
+            <li><strong>强弱悬殊：</strong>若突破K线实体饱满且有多根延续，而回调仅为重叠小K线或十字星，坚持将其视为突破回调（顺势做）。</li>
+            <li><strong>势均力敌：</strong>若突破与反向回调均由长影线十字星组成，市场已陷入双向困惑（窄幅区间/铁丝网），立刻退场观望。</li>
+            <li><strong>背景优先：</strong>均线上方的微型下降趋势线假突破绝不可做空，应预先埋伏在其做空信号失败处顺势做多。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. 常见盘面陷阱对照表 -->
+  <section class="block">
+    <div class="container">
+      <div class="sec-head">
+        <h2><span class="sec-num">03</span>盘面常见突破陷阱对照表</h2>
+        <p class="sec-hint">识破表象背后的机构流动性意图</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="open-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">盘面表象</th>
+              <th style="width: 22%;">新手误判</th>
+              <th style="width: 27%;">价格行为真相</th>
+              <th style="width: 27%;">正确应对动作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-strong">震荡区间顶部出现单根大阳线突破，但次根收十字星或带长上影</td>
+              <td class="cell-trap">“放量真突破了，赶紧市价追多生怕踏空！”</td>
+              <td>机构借大阳线制造的真空效应在高位派发并建立空单，缺乏延续说明买盘耗尽。</td>
+              <td class="cell-action">坚决不追；等待空头反转K线或二次入场信号，在信号K线下方做空回测区间中线。</td>
+            </tr>
+            <tr>
+              <td class="cell-strong">强阳突破后出现 1~2 根小阴回撤，低点悬在突破线上方</td>
+              <td class="cell-trap">“涨不动要跌了，在阴线下方抢先摸顶做空。”</td>
+              <td>典型的微型测量缺口与浅幅突破回调，早期多头获利了结但场外多头在缺口上方抢筹。</td>
+              <td class="cell-action">严禁逆势摸顶；在回调小阴线高点上方 <span class="mono-val">1 tick</span> 挂止损买单（高1/BP），顺势做多。</td>
+            </tr>
+            <tr>
+              <td class="cell-strong">假突破反转走弱，2~4 根K线后被外包阳线瞬间吞没</td>
+              <td class="cell-trap">“刚做的反转空单被打止损，市场太乱了不看了。”</td>
+              <td>外包K线在 1~2 分钟内完成反转失败的确认，构成“失败的假突破”，空头全线被套。</td>
+              <td class="cell-action">果断反手或在突破外包K线/前高时顺势做多，捕捉被套空头止损推升的急速行情。</td>
+            </tr>
+            <tr>
+              <td class="cell-strong">连续 30 根以上K线单边上涨后，突然出现全天最大阳线突破通道上轨</td>
+              <td class="cell-trap">“趋势加速暴走，重仓加码吃主升浪！”</td>
+              <td>趋势通道线过靶与耗竭性买入高潮，场内已无后续接盘多头，即将引发至少 <span class="mono-val">10</span> 根K线两段式回调。</td>
+              <td class="cell-action">多单分批止盈离场；切勿高位加仓，观察是否出现强空头反转K线准备做波段回撤。</td>
+            </tr>
+            <tr>
+              <td class="cell-strong">窄幅横盘（铁丝网，含多根十字星）边缘刺破 1~2 个最小报价单位</td>
+              <td class="cell-trap">“横有多长竖有多高，刚破位立刻挂突破单进场。”</td>
+              <td>窄幅交易区间具有极强磁力，边缘微幅刺破大多为扫损假动作，双向洗盘亏损率极高。</td>
+              <td class="cell-action">彻底远离铁丝网内部交易；必须等待强实体趋势K线远离区间并完成突破回踩后再介入。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. 全出血浅灰快速诊断清单（全页唯一 full-band） -->
+  <section class="full-band">
+    <div class="container">
+      <div class="sec-head">
+        <h2><span class="sec-num">04</span>盘中 5 项突破质量快速诊断</h2>
+        <p class="sec-hint">每次准备扣动扳机前，用 10 秒钟做二元计分（满足得 1 分，不满足得 0 分）</p>
+      </div>
+
+      <ol class="diag-list">
+        <li class="diag-item">
+          <span class="diag-num">01</span>
+          <div class="diag-q">
+            突破K线本身是否为实体饱满、收于极值 1/4 以内的强趋势K线？
+            <span class="diag-sub">排除长上下影线、十字星或勉强刺破前高/前低 1~2 个最小报价单位的虚弱突破。</span>
+          </div>
+          <span class="diag-ans">[ 是 +1 / 否 0 ]</span>
+        </li>
+        <li class="diag-item">
+          <span class="diag-num">02</span>
+          <div class="diag-q">
+            紧随其后的 1~2 根延续K线是否维持同向实体，而非立即反向或重叠？
+            <span class="diag-sub">真正的机构资金介入不会只有一根脉冲，后续延续K线是区分真突破与单根诱多的核心分水岭。</span>
+          </div>
+          <span class="diag-ans">[ 是 +1 / 否 0 ]</span>
+        </li>
+        <li class="diag-item">
+          <span class="diag-num">03</span>
+          <div class="diag-q">
+            突破是否发生在顺应大周期背景、或区间内同向买卖压持续累积之后？
+            <span class="diag-sub">检查突破前区间内是否已连续出现多根同向趋势K线，且收盘价一口气逆转近期 5~20 根K线。</span>
+          </div>
+          <span class="diag-ans">[ 是 +1 / 否 0 ]</span>
+        </li>
+        <li class="diag-item">
+          <span class="diag-num">04</span>
+          <div class="diag-q">
+            首次回调是否控制在 1~5 根K线以内，且未深幅跌回原区间扫掉盈亏平衡点？
+            <span class="diag-sub">若回调保持在突破线上方形成测量缺口，或回踩后迅速被二次同向K线吞没，则确认有效。</span>
+          </div>
+          <span class="diag-ans">[ 是 +1 / 否 0 ]</span>
+        </li>
+        <li class="diag-item">
+          <span class="diag-num">05</span>
+          <div class="diag-q">
+            是否已排除“连续 20~30 根趋势K线后的末端耗竭高潮”与“窄幅铁丝网陷阱”？
+            <span class="diag-sub">位置决定性质：趋势起点的长趋势K线是突破缺口，趋势末端的长趋势K线是耗竭反转信号。</span>
+          </div>
+          <span class="diag-ans">[ 是 +1 / 否 0 ]</span>
+        </li>
+      </ol>
+
+      <div class="tier-grid">
+        <div class="tier-card low">
+          <p class="tier-score">0 – 1 分 · 假突破高危区</p>
+          <p class="tier-title">严禁追单 · 反向观察</p>
+          <p class="tier-desc">
+            大概率属于区间边缘流动性陷阱或末端高潮。放弃顺势追单，等待反向信号K线或二次反转确认，博弈回归区间中线。
+          </p>
+        </div>
+        <div class="tier-card mid">
+          <p class="tier-score">2 – 3 分 · 灰色博弈区</p>
+          <p class="tier-title">场外观望 · 等待二次确认</p>
+          <p class="tier-desc">
+            多空力量尚未彻底分出胜负，直接入场胜率不足 50%。耐心等待 1~5 根K线回调，待“失败的假突破（BP）”信号触发后再进场。
+          </p>
+        </div>
+        <div class="tier-card high">
+          <p class="tier-score">4 – 5 分 · 真突破确立区</p>
+          <p class="tier-title">果断顺势 · 看等距目标</p>
+          <p class="tier-desc">
+            市场已切换至“始终入场”单边状态。在强延续K线收盘或首次浅幅回调（高1/低1）顺势介入，第一目标按突破区间高度或急速实体测量 <span class="mono-val">1:1</span> 等距位。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. 刻意练习计划 -->
+  <section class="block">
+    <div class="container">
+      <div class="sec-head">
+        <h2><span class="sec-num">05</span>四周刻意练习训练表</h2>
+        <p class="sec-hint">仅保留裸K线与 20EMA，用历史复盘建立条件反射</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="open-table">
+          <thead>
+            <tr>
+              <th style="width: 14%;">训练阶段</th>
+              <th style="width: 24%;">核心能力目标</th>
+              <th style="width: 36%;">每日刻意练习动作（30 分钟）</th>
+              <th style="width: 26%;">量化验收标准</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-val cell-strong">WEEK 01</td>
+              <td class="cell-strong">识别真突破与测量缺口</td>
+              <td>每日截取 2 张 5 分钟裸K线图，标出所有突破区间或均线的瞬间，用绿色框标出出现“强延续K线 + 测量缺口”的真突破。</td>
+              <td>累计标注 <span class="mono-val">50</span> 个真突破样本，能一眼区分突破K线与延续K线的实体质量。</td>
+            </tr>
+            <tr>
+              <td class="mono-val cell-strong">WEEK 02</td>
+              <td class="cell-strong">过滤假突破与耗竭高潮</td>
+              <td>专门在历史图表中寻找“看似强势却在 1~3 根K线内失败”的突破案例，记录其共同特征（长影线、铁丝网、通道过靶、30根无回调）。</td>
+              <td>建立个人“假突破避坑图库”（<span class="mono-val">30</span> 例），实盘追高/追低冲动次数归零。</td>
+            </tr>
+            <tr>
+              <td class="mono-val cell-strong">WEEK 03</td>
+              <td class="cell-strong">捕捉失败的假突破 (BP)</td>
+              <td>使用回放软件（Bar Replay）逐根推进，在初次突破后强制忍住不追，专等 1~5 根K线回踩后出现二次启动信号时模拟下单。</td>
+              <td>完成 <span class="mono-val">30</span> 笔突破回调模拟交易，记录止损位置与 <span class="mono-val">1:1</span> 等距目标达成率。</td>
+            </tr>
+            <tr>
+              <td class="mono-val cell-strong">WEEK 04</td>
+              <td class="cell-strong">盘中 5 项诊断与实战整合</td>
+              <td>实盘或模拟盘仅允许交易诊断评分 <span class="mono-val">≥ 4</span> 分的真突破/BP，或 <span class="mono-val">≤ 1</span> 分的区间极值二次反转，并在交易日志中逐笔打分。</td>
+              <td>连续 <span class="mono-val">20</span> 笔交易 100% 附带 5 项诊断评分，无任何 2~3 分灰色区间的随意开仓。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. 核心警句与来源注释 -->
+  <section class="block no-border">
+    <div class="container">
+      <blockquote class="pull-quote">
+        <p>“第一次失败把急于追突破的交易者洗出局，第二次失败把押注反转的逆势交易者套在错误方向；当多空双方同时陷入踏空与被套，下一次顺势建仓形态的胜率便会骤然跃升。”</p>
+        <footer>—— 阿尔·布鲁克斯（Al Brooks），价格行为交易体系核心原则</footer>
+      </blockquote>
+
+      <div class="source-note">
+        <strong>参考来源与章节依据：</strong>
+        内容提炼自《高级趋势技术分析：价格行为交易系统之趋势分析》（Al Brooks 著，段呈伟 译）第 1 章（市场惰性与数段数）、第 3 章（突破、交易区间、测试与反转）、第 6–7 章（趋势K线、外包K线与陷阱）、第 15–16 章（通道过靶、微型趋势线假突破与突破回踩）、第 21–22 章（急速与通道、趋势性交易区间）及书末核心术语表。
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
