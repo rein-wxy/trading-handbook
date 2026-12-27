@@ -1,0 +1,26 @@
+[
+  {
+    "id": "01-market-states",
+    "num": "01",
+    "category": "市场结构",
+    "title": "市场状态、趋势与交易区间",
+    "summary": "从突破、窄幅/宽幅通道到交易区间的四级连续谱系，拆解趋势性交易区间与区间分层法则。",
+    "file": "chapters/01-market-states.html"
+  },
+  {
+    "id": "02-momentum",
+    "num": "02",
+    "category": "动能与信号",
+    "title": "纯 K 线动能衰竭与 4 周练习",
+    "summary": "脱离副图背离依赖，从单根 K 线、重叠度、缩梯与耗竭高潮四层量化趋势衰竭。",
+    "file": "chapters/02-momentum.html"
+  },
+  {
+    "id": "03-inside-bars",
+    "num": "03",
+    "category": "动能与信号",
+    "title": "内包 K、外包 K 与反转信号",
+    "summary": "拆解 ii/iii、ioi、外包 K 与双 K 线反转的微观博弈结构、背景过滤铁律与高胜率入场点。",
+    "file": "chapters/03-inside-bars.html"
+  }
+]

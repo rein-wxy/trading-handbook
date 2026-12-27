@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter-id" content="01-market-states">
+  <meta name="chapter-num" content="01">
+  <meta name="chapter-category" content="市场结构">
+  <meta name="chapter-title" content="市场状态、趋势与交易区间">
+  <meta name="chapter-summary" content="从突破、窄幅/宽幅通道到交易区间的四级连续谱系，拆解趋势性交易区间与区间分层法则。">
+  <title>阿布价格行为：市场状态识别（趋势与交易区间）与 4 周练习</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --band: #F1F5F9;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #0F766E;
+      --accent-text: #0D4F4B;
+      --accent-2: #B91C1C;
+      --accent-2-text: #881313;
+      --pad-x: clamp(24px, 8vw, 96px);
+      --font-display: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; padding: 56px var(--pad-x) 84px; font-family: var(--font-body); font-size: 16px; line-height: 1.72; color: var(--ink); background: var(--paper); }
+    main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; max-width: 1120px; margin: 0 auto; }
+    .measure { max-width: 68ch; }
+    .hero { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; padding-bottom: 36px; border-bottom: 2px solid var(--ink); }
+    .hero-main { grid-column: 1 / span 8; }
+    .hero-metric { grid-column: 9 / -1; border-left: 1px solid var(--hair); padding-left: 24px; }
+    h1 { margin: 0 0 16px; font-family: var(--font-display); font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; color: var(--ink); }
+    .deck { margin: 0; font-size: 16.5px; line-height: 1.65; color: var(--ink2); max-width: 62ch; }
+    .emphasis-num { font-family: var(--font-display); font-size: 58px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--accent-2-text); margin: 0 0 10px; }
+    .emphasis-desc { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink2); }
+    .sec-s { grid-column: 1 / -1; margin-top: 60px; }
+    h2 { margin: 0 0 14px; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 28px); font-weight: 700; line-height: 1.28; letter-spacing: -0.02em; color: var(--ink); }
+    h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+    p { margin: 0 0 14px; color: var(--ink2); }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); font-weight: 700; }
+    .mono-val { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+    .accent-teal { color: var(--accent-text); font-weight: 700; }
+    .accent-red { color: var(--accent-2-text); font-weight: 700; }
+    figure { margin: 24px 0 0; padding: 0; }
+    .fig-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--ink); margin: 0 0 12px; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 13px; line-height: 1.55; color: var(--mute); }
+    .stage-col, .week-pt { transition: opacity 0.16s ease; cursor: default; }
+    svg:hover .stage-col:not(:hover) { opacity: 0.42; }
+    svg:hover .week-pt:not(:hover) { opacity: 0.5; }
+    .layer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; row-gap: 32px; margin-top: 24px; }
+    .layer-item { border-top: 2px solid var(--ink); padding-top: 16px; }
+    .layer-item.layer-warn { border-top-color: var(--accent-2); }
+    .layer-item.layer-teal { border-top-color: var(--accent); }
+    .layer-lead { font-size: 13.5px; font-weight: 700; color: var(--accent-text); margin: 0 0 6px; }
+    .layer-item.layer-warn .layer-lead { color: var(--accent-2-text); }
+    .clean-list { margin: 10px 0 0; padding: 0; list-style: none; }
+    .clean-list li { position: relative; padding-left: 16px; margin-bottom: 9px; font-size: 15px; line-height: 1.65; color: var(--ink2); }
+    .clean-list li:last-child { margin-bottom: 0; }
+    .clean-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); }
+    .layer-warn .clean-list li::before { background: var(--accent-2); }
+    .table-wrap { width: 100%; overflow-x: auto; margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; line-height: 1.58; }
+    thead th { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--mute); padding: 12px 14px 12px 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+    tbody td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--ink2); }
+    tbody td:first-child { color: var(--ink); font-weight: 700; }
+    .full-band { grid-column: 1 / -1; margin-top: 60px; margin-inline: calc(-1 * var(--pad-x)); padding: 44px var(--pad-x); background: var(--band); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+    .band-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; align-items: start; max-width: 1120px; margin: 0 auto; }
+    .band-intro { grid-column: 1 / span 4; }
+    .band-steps { grid-column: 5 / -1; margin: 0; padding: 0; list-style: none; counter-reset: diag; }
+    .band-steps li { counter-increment: diag; position: relative; padding: 13px 0 13px 42px; border-top: 1px solid var(--hair); font-size: 15px; line-height: 1.62; color: var(--ink2); }
+    .band-steps li:first-child { border-top: none; padding-top: 0; }
+    .band-steps li::before { content: "0" counter(diag); position: absolute; left: 0; top: 13px; font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--accent-text); }
+    .band-steps li:first-child::before { top: 0; }
+    .threshold-strip { margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--ink); }
+    .threshold-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 14px; color: var(--ink2); }
+    .threshold-row:last-child { border-bottom: none; }
+    .pull-quote { grid-column: 1 / span 10; margin: 56px 0 0; padding: 0 0 0 24px; border-left: 4px solid var(--accent); }
+    .pull-quote p { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; line-height: 1.42; color: var(--ink); margin: 0 0 10px; }
+    .pull-quote footer { font-size: 14px; color: var(--mute); }
+    .source-sec { grid-column: 1 / -1; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--hair); }
+    .source-sec h2 { font-size: 17px; margin-bottom: 10px; }
+    .source-list { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.65; color: var(--mute); }
+    .source-list li { margin-bottom: 6px; }
+    @media screen and (max-width: 820px) {
+      .hero-main, .hero-metric, .band-intro, .band-steps, .pull-quote { grid-column: 1 / -1; }
+      .hero-metric { border-left: none; border-top: 1px solid var(--hair); padding-left: 0; padding-top: 18px; margin-top: 20px; }
+      .layer-grid { grid-template-columns: 1fr; row-gap: 24px; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: #fff; }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      section, .sec-s { margin-top: 28px !important; }
+      table { font-size: 12px; }
+      th, td { padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 180mm; height: auto; }
+      tr, li, figure, blockquote, .layer-item, .hero, .full-band { break-inside: avoid; }
+      h1, h2, h3 { break-after: avoid; }
+    }
+</style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="hero-main">
+        <h1>交易之前先定状态：趋势与区间是一条连续演变的光谱</h1>
+        <p class="deck">在阿布（Al Brooks）的价格行为体系中，任何周期的市场都在“单边迫切感（趋势）”与“双向困惑感（交易区间）”之间持续切换。看懂突破、窄幅通道、宽幅通道与交易区间的边界，才能避免在区间里追突破、在趋势里盲目摸顶。</p>
+      </div>
+      <div class="hero-metric">
+        <div class="emphasis-num">80%</div>
+        <p class="emphasis-desc"><strong>市场惰性铁律</strong>：强趋势中 80% 的反转尝试会失败并演变为顺势旗形；交易区间中 80% 的突破尝试会失败并被中轴磁力拉回。</p>
+      </div>
+    </header>
+
+    <section class="sec-s">
+      <div class="measure">
+        <h2>价格行为四级连续谱系与“趋势性交易区间”演变</h2>
+        <p>趋势很少直接反转为反向单边趋势，绝大多数时候是从<strong>突破（急速）→ 窄幅通道 → 宽幅通道 → 交易区间</strong>逐级减速。而在每周至少 2–3 个交易日中，市场表现为阶梯状的<strong>趋势性交易区间</strong>，尾盘常回测前一个区间。悬停各阶段可聚焦对比。</p>
+      </div>
+
+      <figure>
+        <div class="fig-title">阿布市场状态四级谱系：从单边迫切感到 50/50 双向磁力均衡</div>
+        <svg viewBox="0 0 720 380" width="100%" role="img" aria-label="市场状态四级连续谱系示意图">
+          <line x1="180" y1="32" x2="180" y2="338" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="360" y1="32" x2="360" y2="338" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="540" y1="32" x2="540" y2="338" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="20" y1="338" x2="700" y2="338" stroke="#CBD5E1" stroke-width="1"/>
+          <path d="M 28 318 C 120 278, 175 230, 240 198 C 310 164, 385 152, 465 148 C 540 144, 615 156, 688 158" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 4" opacity="0.72"/>
+          <text x="646" y="176" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#0D4F4B" font-weight="600">20EMA</text>
+
+          <g class="stage-col">
+            <title>阶段 1：突破 / 急速行情。连续长实体趋势 K 线，影线极短，无重叠，明确进入 Always In 方向。</title>
+            <text x="90" y="24" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#0D4F4B">1. 突破 / 急速</text>
+            <line x1="46" y1="262" x2="46" y2="314" stroke="#0F766E" stroke-width="2"/><rect x="38" y="266" width="16" height="44" fill="#0F766E"/>
+            <line x1="82" y1="214" x2="82" y2="268" stroke="#0F766E" stroke-width="2"/><rect x="74" y="218" width="16" height="46" fill="#0F766E"/>
+            <line x1="118" y1="168" x2="118" y2="220" stroke="#0F766E" stroke-width="2"/><rect x="110" y="172" width="16" height="44" fill="#0F766E"/>
+            <line x1="150" y1="156" x2="150" y2="188" stroke="#0F766E" stroke-width="2"/><rect x="142" y="160" width="16" height="22" fill="#0F766E"/>
+            <text x="90" y="360" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#475569">迫切感 · 绝不逆势</text>
+          </g>
+
+          <g class="stage-col">
+            <title>阶段 2：窄幅通道。斜率陡峭，回撤仅 1-2 根 K 线，大周期上等价于急速行情。</title>
+            <text x="270" y="24" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#0F172A">2. 窄幅通道</text>
+            <line x1="196" y1="158" x2="344" y2="96" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <line x1="196" y1="198" x2="344" y2="136" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <line x1="208" y1="154" x2="208" y2="186" stroke="#0F766E" stroke-width="2"/><rect x="200" y="158" width="16" height="22" fill="#0F766E"/>
+            <line x1="236" y1="150" x2="236" y2="178" stroke="#B91C1C" stroke-width="2"/><rect x="228" y="154" width="16" height="14" fill="#B91C1C"/>
+            <line x1="264" y1="128" x2="264" y2="164" stroke="#0F766E" stroke-width="2"/><rect x="256" y="132" width="16" height="26" fill="#0F766E"/>
+            <line x1="292" y1="126" x2="292" y2="152" stroke="#B91C1C" stroke-width="2"/><rect x="284" y="132" width="16" height="12" fill="#B91C1C"/>
+            <line x1="320" y1="104" x2="320" y2="142" stroke="#0F766E" stroke-width="2"/><rect x="312" y="108" width="16" height="28" fill="#0F766E"/>
+            <text x="270" y="360" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#475569">回撤浅 · 只做顺势</text>
+          </g>
+
+          <g class="stage-col">
+            <title>阶段 3：宽幅通道。本质是倾斜的交易区间，回调深度加大（5-10 根 K 线），出现双向交易。</title>
+            <text x="450" y="24" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#0F172A">3. 宽幅通道</text>
+            <line x1="376" y1="98" x2="524" y2="66" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <line x1="376" y1="168" x2="524" y2="136" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <line x1="388" y1="104" x2="388" y2="144" stroke="#B91C1C" stroke-width="2"/><rect x="380" y="110" width="16" height="26" fill="#B91C1C"/>
+            <line x1="416" y1="126" x2="416" y2="162" stroke="#B91C1C" stroke-width="2"/><rect x="408" y="134" width="16" height="20" fill="#B91C1C"/>
+            <line x1="444" y1="98" x2="444" y2="150" stroke="#0F766E" stroke-width="2"/><rect x="436" y="106" width="16" height="36" fill="#0F766E"/>
+            <line x1="472" y1="74" x2="472" y2="116" stroke="#0F766E" stroke-width="2"/><rect x="464" y="84" width="16" height="24" fill="#0F766E"/>
+            <line x1="502" y1="88" x2="502" y2="138" stroke="#B91C1C" stroke-width="2"/><rect x="494" y="96" width="16" height="32" fill="#B91C1C"/>
+            <text x="450" y="360" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#475569">倾斜区间 · 高2低吸</text>
+          </g>
+
+          <g class="stage-col">
+            <title>阶段 4：交易区间。多空 50/50 均衡，中轴强磁力，严禁中轴开仓，只在上下沿做二次反转信号。</title>
+            <text x="630" y="24" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#881313">4. 交易区间</text>
+            <line x1="556" y1="92" x2="692" y2="92" stroke="#B91C1C" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="556" y1="212" x2="692" y2="212" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="572" y1="100" x2="572" y2="176" stroke="#B91C1C" stroke-width="2"/><rect x="564" y="108" width="16" height="54" fill="#B91C1C"/>
+            <line x1="600" y1="146" x2="600" y2="212" stroke="#0F766E" stroke-width="2"/><rect x="592" y="156" width="16" height="44" fill="#0F766E"/>
+            <line x1="628" y1="94" x2="628" y2="162" stroke="#0F766E" stroke-width="2"/><rect x="620" y="104" width="16" height="46" fill="#0F766E"/>
+            <line x1="656" y1="108" x2="656" y2="188" stroke="#B91C1C" stroke-width="2"/><rect x="648" y="118" width="16" height="52" fill="#B91C1C"/>
+            <line x1="680" y1="148" x2="680" y2="206" stroke="#0F766E" stroke-width="2"/><rect x="672" y="160" width="16" height="32" fill="#0F766E"/>
+            <text x="630" y="360" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#475569">困惑感 · 低买高卖</text>
+          </g>
+        </svg>
+        <figcaption>依据 Al Brooks《高级趋势技术分析》第 15、16、21、22 章整理。市场状态具备全周期分形特征。</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec-s">
+      <div class="measure">
+        <h2>四大核心执行铁律：把状态直接翻译为开仓与过滤规则</h2>
+        <p>识别市场状态的唯一目的，是立刻锁定当前允许使用的交易策略，主动屏蔽低胜率噪音。</p>
+      </div>
+
+      <div class="layer-grid">
+        <div class="layer-item layer-teal">
+          <div class="layer-lead">法则一 · 始终入场（Always In）测验</div>
+          <h3>用“迫切感 vs 困惑感”一秒区分趋势与区间</h3>
+          <ul class="clean-list">
+            <li><strong>趋势判据：</strong>如果强迫你现在必须持仓，你能毫不犹豫地说出方向，且想等回调又怕踏空，就是趋势。</li>
+            <li><strong>区间判据：</strong>只要你对方向有丝毫犹豫，立刻假定市场处于交易区间，切忌追高杀跌。</li>
+          </ul>
+        </div>
+
+        <div class="layer-item layer-teal">
+          <div class="layer-lead">法则二 · 通道与旗形计数</div>
+          <h3>上升通道是熊旗，下降通道是牛旗</h3>
+          <ul class="clean-list">
+            <li><strong>窄幅通道：</strong>回撤仅 1–2 根 K 线，严禁逆势摸顶；顺势在高 1 / 高 2 或贴近 <span class="mono-val">20EMA</span> 介入。</li>
+            <li><strong>宽幅通道：</strong>允许较深的两段式回调（5–10 根 K 线），新手仍只做顺势回踩均线的 <span class="mono-val">H2 / L2</span>。</li>
+          </ul>
+        </div>
+
+        <div class="layer-item layer-warn">
+          <div class="layer-lead">法则三 · 趋势性交易区间与磁力效应</div>
+          <h3>开盘占日均波幅 1/3~1/2 时，预判等距阶梯</h3>
+          <ul class="clean-list">
+            <li><strong>等距目标：</strong>突破开盘区间后，通常走出 1 倍等距幅度形成第二个交易区间，到达目标及时止盈。</li>
+            <li><strong>尾盘回测：</strong>由于双向博弈较强，尾盘高概率回撤并刺入前一个交易区间，切勿在第二个区间上沿追高。</li>
+          </ul>
+        </div>
+
+        <div class="layer-item layer-warn">
+          <div class="layer-lead">法则四 · 区间三层与绝对禁区</div>
+          <h3>远离中轴 50% 磁力区与铁丝网（Barbwire）</h3>
+          <ul class="clean-list">
+            <li><strong>上下极值区：</strong>只在上沿做空/止盈，在下沿做多/止盈，且优先等待双顶/双底等<strong>二次信号</strong>。</li>
+            <li><strong>铁丝网禁区：</strong>连续 3 根以上高度重叠且含十字星的窄幅横盘（TTR），任何信号 K 线均无意义，直接空仓。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <div class="measure">
+        <h2>四大市场状态实战特征与操作速查表</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>市场状态</th>
+              <th>K 线与结构特征</th>
+              <th>核心心理感受</th>
+              <th>正确交易策略</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>突破 / 急速</td>
+              <td>连续长实体趋势 K、影线极短、低重叠或跳空</td>
+              <td>强烈迫切感，单边主导</td>
+              <td>顺势市价/收盘入场或极小回调（H1/L1）介入，绝不逆势</td>
+            </tr>
+            <tr>
+              <td>窄幅通道</td>
+              <td>斜率陡峭、回调仅 1–2 根 K 线、几乎无强反向 K</td>
+              <td>确定性高，总怕踏空</td>
+              <td>只做顺势波段，止损放最近摆动极值外，忌过早保本</td>
+            </tr>
+            <tr>
+              <td>宽幅通道</td>
+              <td>斜率放缓、5–10 根 K 线较深回调、重叠度上升</td>
+              <td>双向博弈增强，反复震荡</td>
+              <td>新手只做回踩 <span class="mono-val">20EMA</span> 的 H2/L2；老手可在极值双向刮头皮</td>
+            </tr>
+            <tr>
+              <td>交易区间</td>
+              <td>水平运行、长影线、假突破频发、中轴磁力强</td>
+              <td>高度困惑感，方向不明</td>
+              <td>严格低买高卖，只在边界做二次反转；中轴 50% 区域禁止开仓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="full-band">
+      <div class="band-grid">
+        <div class="band-intro">
+          <h2>临盘 5 问速检：30 秒完成市场状态定性</h2>
+          <p>每次准备下单前，先对右侧 5 个问题打分（每满足 1 项得 <span class="mono-val">+1</span> 分），强制自己匹配正确的交易模式。</p>
+          <div class="threshold-strip">
+            <div class="threshold-row"><span class="accent-teal">4 – 5 分 · 强趋势</span><span class="mono-val">只做顺势摆动</span></div>
+            <div class="threshold-row"><strong>2 – 3 分 · 通道/阶梯</strong><span class="mono-val">顺势低吸 + 极值止盈</span></div>
+            <div class="threshold-row"><span class="accent-red">0 – 1 分 · 交易区间</span><span class="mono-val">仅边界二次信号 / 空仓</span></div>
+          </div>
+        </div>
+        <ol class="band-steps">
+          <li><strong>Always In 方向清晰吗？</strong> 强迫持仓时，能否在 3 秒内毫不犹豫地确定多空方向？</li>
+          <li><strong>价格脱离 20EMA 了吗？</strong> 最近 10 根 K 线是否持续运行在 <span class="mono-val">20EMA</span> 单侧，而非反复穿越均线？</li>
+          <li><strong>突破 K 线是否饱满？</strong> 最近的推进是否由连续 2–3 根实体饱满、影线短、低重叠的趋势 K 线驱动？</li>
+          <li><strong>回撤幅度是否受控？</strong> 每次回调是否都在 1–3 根 K 线内结束，且未回补前一根强突破 K 线的起点？</li>
+          <li><strong>是否远离铁丝网与中轴？</strong> 当前价位是否处于清晰的摆动边界或顺势回调位，而非横向重叠区的中部？</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <div class="measure">
+        <h2>4 周市场状态刻意练习计划</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>周期</th>
+              <th>核心目标</th>
+              <th>每日具体动作（25 分钟）</th>
+              <th>过关验收标准</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>第 1 周 · 色块切图</td>
+              <td>一眼切分急速、通道与区间</td>
+              <td>裸 K + <span class="mono-val">20EMA</span>，每天给 3 张历史日内图用不同颜色框出：突破、窄/宽通道、交易区间与铁丝网</td>
+              <td>30 秒内完成整张图的状态切分，不再把宽幅通道误认作单边急速</td>
+            </tr>
+            <tr>
+              <td>第 2 周 · 等距锚点</td>
+              <td>掌握趋势性交易区间与尾盘回测</td>
+              <td>专门筛选开盘区间占 ADR <span class="mono-val">1/3~1/2</span> 的图表，手动拉出 1 倍等距箱体，统计尾盘回测前区间的比例</td>
+              <td>能在突破瞬间画出预期箱体，克制在第二区间上沿追高的冲动</td>
+            </tr>
+            <tr>
+              <td>第 3 周 · 过滤噪音</td>
+              <td>彻底戒掉中轴区与首次突破入场</td>
+              <td>K 线回放盲测，只允许在“顺势回踩 20EMA 的 H2/L2”或“区间边界二次信号”处模拟开仓</td>
+              <td>连续 5 天模拟盘实现铁丝网与中轴区零开仓</td>
+            </tr>
+            <tr>
+              <td>第 4 周 · 实盘闭环</td>
+              <td>状态决定仓位与止盈方式</td>
+              <td>极小仓位实盘，每笔单子在交易日志第一栏写明“当前状态 + 5 问得分”，周末按状态分组统计盈亏</td>
+              <td>沉淀至少 20 张标注市场状态与策略匹配的实战复盘卡</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <blockquote class="pull-quote">
+      <p>“不确定性是市场的地心引力。只要你对当前方向感到困惑，就立刻把它当作交易区间来对待——低买、高卖、快进快出，或者干脆观望。”</p>
+      <footer>—— Al Brooks《高级趋势技术分析》核心市场状态原则提炼</footer>
+    </blockquote>
+
+    <section class="source-sec">
+      <h2>参考资料与体系锚点</h2>
+      <ol class="source-list">
+        <li>Al Brooks，《高级趋势技术分析：价格行为交易系统之趋势分析》，引言（突破强势特征与市场惰性）、第 15 章（通道）、第 16 章（微型通道）、第 21 章（急速与通道）、第 22 章（趋势性交易区间交易日）。</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

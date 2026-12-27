@@ -1,0 +1,66 @@
+name: Auto-Update Chapters Index
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'chapters/*.html'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan chapters and generate chapters.json
+        run: |
+          python3 - << 'EOF'
+          import glob, json, os, re
+
+          def extract_meta(html, name, fallback=""):
+              pattern = rf'<meta\s+name=["']{re.escape(name)}["']\s+content=["']([^"']*)["']'
+              m = re.search(pattern, html, re.IGNORECASE)
+              return m.group(1).strip() if m else fallback
+
+          def extract_title(html, fallback=""):
+              m = re.search(r'<title>(.*?)</title>', html, re.IGNORECASE | re.DOTALL)
+              return m.group(1).strip() if m else fallback
+
+          chapters = []
+          for path in sorted(glob.glob("chapters/*.html")):
+              fname = os.path.basename(path)
+              slug = os.path.splitext(fname)[0]
+              with open(path, "r", encoding="utf-8") as f:
+                  content = f.read()
+              num_default = slug.split("-")[0] if "-" in slug else "99"
+              chapters.append({
+                  "id": extract_meta(content, "chapter-id", slug),
+                  "num": extract_meta(content, "chapter-num", num_default),
+                  "category": extract_meta(content, "chapter-category", "未分类"),
+                  "title": extract_meta(content, "chapter-title", extract_title(content, slug)),
+                  "summary": extract_meta(content, "chapter-summary", ""),
+                  "file": f"chapters/{fname}"
+              })
+
+          chapters.sort(key=lambda x: (x["num"], x["id"]))
+          with open("chapters.json", "w", encoding="utf-8") as f:
+              json.dump(chapters, f, ensure_ascii=False, indent=2)
+          print(f"Indexed {len(chapters)} chapters.")
+          EOF
+
+      - name: Commit updated chapters.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet chapters.json; then
+            git add chapters.json
+            git commit -m "chore: auto-update chapters.json index"
+            git push
+          else
+            echo "No changes to chapters.json"
+          fi

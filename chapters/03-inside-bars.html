@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter-id" content="03-inside-bars">
+  <meta name="chapter-num" content="03">
+  <meta name="chapter-category" content="动能与信号">
+  <meta name="chapter-title" content="内包 K、外包 K 与反转信号">
+  <meta name="chapter-summary" content="拆解 ii/iii、ioi、外包 K 与双 K 线反转的微观博弈结构、背景过滤铁律与高胜率入场点。">
+  <title>阿布价格行为：内包 K、外包 K 与微观反转信号手册</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --band: #F1F5F9;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #0F766E;
+      --accent-text: #0D4F4B;
+      --accent-2: #B91C1C;
+      --accent-2-text: #881313;
+      --pad-x: clamp(24px, 8vw, 96px);
+      --font-display: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; padding: 56px var(--pad-x) 84px; font-family: var(--font-body); font-size: 16px; line-height: 1.72; color: var(--ink); background: var(--paper); }
+    main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; max-width: 1120px; margin: 0 auto; }
+    .measure { max-width: 68ch; }
+    .hero { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; padding-bottom: 36px; border-bottom: 2px solid var(--ink); }
+    .hero-main { grid-column: 1 / span 8; }
+    .hero-metric { grid-column: 9 / -1; border-left: 1px solid var(--hair); padding-left: 24px; }
+    h1 { margin: 0 0 16px; font-family: var(--font-display); font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; color: var(--ink); }
+    .deck { margin: 0; font-size: 16.5px; line-height: 1.65; color: var(--ink2); max-width: 62ch; }
+    .emphasis-num { font-family: var(--font-display); font-size: 58px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--accent-2-text); margin: 0 0 10px; }
+    .emphasis-desc { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink2); }
+    .sec-s { grid-column: 1 / -1; margin-top: 60px; }
+    h2 { margin: 0 0 14px; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 28px); font-weight: 700; line-height: 1.28; letter-spacing: -0.02em; color: var(--ink); }
+    h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+    p { margin: 0 0 14px; color: var(--ink2); }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); font-weight: 700; }
+    .mono-val { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+    .accent-teal { color: var(--accent-text); font-weight: 700; }
+    .accent-red { color: var(--accent-2-text); font-weight: 700; }
+    figure { margin: 24px 0 0; padding: 0; }
+    .fig-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--ink); margin: 0 0 12px; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 13px; line-height: 1.55; color: var(--mute); }
+    .stage-col, .week-pt { transition: opacity 0.16s ease; cursor: default; }
+    svg:hover .stage-col:not(:hover) { opacity: 0.42; }
+    svg:hover .week-pt:not(:hover) { opacity: 0.5; }
+    .layer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; row-gap: 32px; margin-top: 24px; }
+    .layer-item { border-top: 2px solid var(--ink); padding-top: 16px; }
+    .layer-item.layer-warn { border-top-color: var(--accent-2); }
+    .layer-item.layer-teal { border-top-color: var(--accent); }
+    .layer-lead { font-size: 13.5px; font-weight: 700; color: var(--accent-text); margin: 0 0 6px; }
+    .layer-item.layer-warn .layer-lead { color: var(--accent-2-text); }
+    .clean-list { margin: 10px 0 0; padding: 0; list-style: none; }
+    .clean-list li { position: relative; padding-left: 16px; margin-bottom: 9px; font-size: 15px; line-height: 1.65; color: var(--ink2); }
+    .clean-list li:last-child { margin-bottom: 0; }
+    .clean-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--accent); }
+    .layer-warn .clean-list li::before { background: var(--accent-2); }
+    .table-wrap { width: 100%; overflow-x: auto; margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; line-height: 1.58; }
+    thead th { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--mute); padding: 12px 14px 12px 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+    tbody td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--ink2); }
+    tbody td:first-child { color: var(--ink); font-weight: 700; }
+    .full-band { grid-column: 1 / -1; margin-top: 60px; margin-inline: calc(-1 * var(--pad-x)); padding: 44px var(--pad-x); background: var(--band); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+    .band-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; align-items: start; max-width: 1120px; margin: 0 auto; }
+    .band-intro { grid-column: 1 / span 4; }
+    .band-steps { grid-column: 5 / -1; margin: 0; padding: 0; list-style: none; counter-reset: diag; }
+    .band-steps li { counter-increment: diag; position: relative; padding: 13px 0 13px 42px; border-top: 1px solid var(--hair); font-size: 15px; line-height: 1.62; color: var(--ink2); }
+    .band-steps li:first-child { border-top: none; padding-top: 0; }
+    .band-steps li::before { content: "0" counter(diag); position: absolute; left: 0; top: 13px; font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--accent-text); }
+    .band-steps li:first-child::before { top: 0; }
+    .threshold-strip { margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--ink); }
+    .threshold-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 14px; color: var(--ink2); }
+    .threshold-row:last-child { border-bottom: none; }
+    .pull-quote { grid-column: 1 / span 10; margin: 56px 0 0; padding: 0 0 0 24px; border-left: 4px solid var(--accent); }
+    .pull-quote p { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; line-height: 1.42; color: var(--ink); margin: 0 0 10px; }
+    .pull-quote footer { font-size: 14px; color: var(--mute); }
+    .source-sec { grid-column: 1 / -1; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--hair); }
+    .source-sec h2 { font-size: 17px; margin-bottom: 10px; }
+    .source-list { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.65; color: var(--mute); }
+    .source-list li { margin-bottom: 6px; }
+    @media screen and (max-width: 820px) {
+      .hero-main, .hero-metric, .band-intro, .band-steps, .pull-quote { grid-column: 1 / -1; }
+      .hero-metric { border-left: none; border-top: 1px solid var(--hair); padding-left: 0; padding-top: 18px; margin-top: 20px; }
+      .layer-grid { grid-template-columns: 1fr; row-gap: 24px; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: #fff; }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      section, .sec-s { margin-top: 28px !important; }
+      table { font-size: 12px; }
+      th, td { padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 180mm; height: auto; }
+      tr, li, figure, blockquote, .layer-item, .hero, .full-band { break-inside: avoid; }
+      h1, h2, h3 { break-after: avoid; }
+    }
+</style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="hero-main">
+        <h1>内包 K 与外包 K 本质都是微型交易区间，脱离背景毫无意义</h1>
+        <p class="deck">在阿布体系中，单根信号 K 线本身不决定方向。无论是双内包（ii）、内外内（ioi）、外包 K 还是双 K 线反转，都必须放在“顺势回调（牛/熊旗）”或“区间/通道极值”的大背景下解读。</p>
+      </div>
+      <div class="hero-metric">
+        <div class="emphasis-num">1 tick</div>
+        <p class="emphasis-desc"><strong>标准止损挂单触发规则</strong>：所有微观形态均在信号 K 线（或双 K 形态）极值之外 <span class="mono-val">1</span> 个最小报价单位处挂止损单入场，绝不猜方向提前抢跑。</p>
+      </div>
+    </header>
+
+    <section class="sec-s">
+      <div class="measure">
+        <h2>四大经典微观信号 K 线组合结构</h2>
+        <p>悬停下方四个模块，对比 `ii`、`ioi`、外包 K 线与双 K 线反转的形态差异及触发位置。</p>
+      </div>
+
+      <figure>
+        <div class="fig-title">阿布四大微观信号形态：突破模式（ii / ioi）与反转模式（外包 / 双 K 反转）</div>
+        <svg viewBox="0 0 720 360" width="100%" role="img" aria-label="内包K、ioi、外包K与双K反转结构图">
+          <line x1="180" y1="32" x2="180" y2="318" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="360" y1="32" x2="360" y2="318" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="540" y1="32" x2="540" y2="318" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="20" y1="318" x2="700" y2="318" stroke="#CBD5E1" stroke-width="1"/>
+
+          <g class="stage-col">
+            <title>双内包（ii）：连续两根更小的内包 K 线，代表极度收窄的突破模式，止损极小。</title>
+            <text x="90" y="24" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#0D4F4B">1. 双内包 (ii)</text>
+            <line x1="56" y1="90" x2="56" y2="236" stroke="#0F766E" stroke-width="2"/><rect x="46" y="102" width="20" height="118" fill="#0F766E"/>
+            <line x1="94" y1="122" x2="94" y2="204" stroke="#B91C1C" stroke-width="2"/><rect x="86" y="136" width="16" height="52" fill="#B91C1C"/>
+            <line x1="128" y1="138" x2="128" y2="188" stroke="#0F766E" stroke-width="2"/><rect x="120" y="146" width="16" height="32" fill="#0F766E"/>
+            <line x1="112" y1="134" x2="152" y2="134" stroke="#0D4F4B" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="90" y="340" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#475569">窄幅蓄势 · 极短止损</text>
+          </g>
+
+          <g class="stage-col">
+            <title>内外内（ioi）：内包后接外包再接内包，属于高胜率突破模式，常成为趋势延续旗形或末端反转。</title>
+            <text x="270" y="24" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#0F172A">2. 内外内 (ioi)</text>
+            <line x1="214" y1="124" x2="214" y2="206" stroke="#0F766E" stroke-width="2"/><rect x="206" y="136" width="16" height="54" fill="#0F766E"/>
+            <line x1="246" y1="140" x2="246" y2="190" stroke="#B91C1C" stroke-width="2"/><rect x="238" y="148" width="16" height="30" fill="#B91C1C"/>
+            <line x1="278" y1="96" x2="278" y2="224" stroke="#0F766E" stroke-width="2"/><rect x="268" y="108" width="20" height="102" fill="#0F766E"/>
+            <line x1="312" y1="130" x2="312" y2="190" stroke="#0F766E" stroke-width="2"/><rect x="304" y="140" width="16" height="38" fill="#0F766E"/>
+            <text x="270" y="340" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#475569">双向洗盘后 · 触发突破</text>
+          </g>
+
+          <g class="stage-col">
+            <title>外包 K 线：高低点完全包住前一根 K 线。横盘区外包 K 只是扩大区间，极值位反转外包 K 才套牢对手盘。</title>
+            <text x="450" y="24" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#881313">3. 外包 K 线</text>
+            <line x1="422" y1="134" x2="422" y2="196" stroke="#0F766E" stroke-width="2"/><rect x="414" y="142" width="16" height="44" fill="#0F766E"/>
+            <line x1="468" y1="92" x2="468" y2="236" stroke="#B91C1C" stroke-width="2.5"/><rect x="456" y="104" width="24" height="120" fill="#B91C1C"/>
+            <text x="450" y="78" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="12" fill="#881313" font-weight="600">刺破前高后强力反杀</text>
+            <text x="450" y="340" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#475569">套牢追高盘 · 警惕大止损</text>
+          </g>
+
+          <g class="stage-col">
+            <title>双 K 线反转：两根方向相反、长度接近、收在极值的趋势 K 线，等价于大周期单根完美反转 K。</title>
+            <text x="630" y="24" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#0D4F4B">4. 双 K 线反转</text>
+            <line x1="604" y1="104" x2="604" y2="226" stroke="#B91C1C" stroke-width="2.5"/><rect x="594" y="112" width="20" height="106" fill="#B91C1C"/>
+            <line x1="646" y1="102" x2="646" y2="224" stroke="#0F766E" stroke-width="2.5"/><rect x="636" y="110" width="20" height="106" fill="#0F766E"/>
+            <line x1="588" y1="98" x2="672" y2="98" stroke="#0D4F4B" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="630" y="88" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="12" fill="#0D4F4B" font-weight="600">两根共同高点上方入场</text>
+            <text x="630" y="340" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#475569">大周期反转 K · 极值处触发</text>
+          </g>
+        </svg>
+        <figcaption>依据 Al Brooks《高级趋势技术分析》第 6、7 章整理。</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec-s">
+      <div class="measure">
+        <h2>微观形态实战解码四大铁律</h2>
+      </div>
+      <div class="layer-grid">
+        <div class="layer-item layer-teal">
+          <div class="layer-lead">铁律一 · 顺势旗形中的内包 K</div>
+          <h3>强趋势回调的 ii / ioi 是低风险上车点</h3>
+          <ul class="clean-list">
+            <li><strong>最佳位置：</strong>强趋势回调至 <span class="mono-val">20EMA</span> 或突破回踩位时收出小阳线内包 K 或 `ii`。</li>
+            <li><strong>优势：</strong>信号 K 线实体紧凑，止损放在 `ii` 另一端，极易获得 <span class="mono-val">2:1</span> 以上盈亏比。</li>
+          </ul>
+        </div>
+        <div class="layer-item layer-teal">
+          <div class="layer-lead">铁律二 · 双 K 线反转的入场位置</div>
+          <h3>必须在两根 K 线共同极值之外挂单</h3>
+          <ul class="clean-list">
+            <li><strong>防扫损细节：</strong>若第二根 K 线极值略逊于第一根，务必挂在两根 K 线<strong>共同最高点上方 / 最低点下方</strong> 1 tick 处。</li>
+            <li><strong>本质：</strong>5 分钟图的双 K 反转，在 10 分钟或 15 分钟图上就是一根标准反转 K 线。</li>
+          </ul>
+        </div>
+        <div class="layer-item layer-warn">
+          <div class="layer-lead">铁律三 · 警惕“末端旗形（Final Flag）”</div>
+          <h3>趋势运行 20+ 根 K 线后的水平 ii 常触发反转</h3>
+          <ul class="clean-list">
+            <li><strong>陷阱识别：</strong>趋势末期接近强阻力或等距目标位时，突然出现水平 `ii`，向上突破往往在 1–3 根 K 线内迅速失败。</li>
+            <li><strong>应对：</strong>多单借突破锁定利润，等待跌回 `ii` 内部再考虑反向二次信号。</li>
+          </ul>
+        </div>
+        <div class="layer-item layer-warn">
+          <div class="layer-lead">铁律四 · 外包 K 线（Outside Bar）的双刃剑</div>
+          <h3>横盘区外包 K 不做信号，且双外包（oo）只是扩大区间</h3>
+          <ul class="clean-list">
+            <li><strong>背景过滤：</strong>已连续横盘 4–5 根 K 线时出现外包 K 或 `oo`，通常仅扩大震荡振幅，突破失败率极高。</li>
+            <li><strong>可交易情形：</strong>仅当外包 K 前一根本身就是优质信号 K，或外包 K 在区间极值套牢对手盘并收在极值时介入。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="full-band">
+      <div class="band-grid">
+        <div class="band-intro">
+          <h2>信号 K 线 5 问速检：过滤 80% 假微观信号</h2>
+          <p>遇到内包 K、外包 K 或双 K 反转时，先做 5 项背景过滤（每满足 1 项得 <span class="mono-val">+1</span> 分）。</p>
+          <div class="threshold-strip">
+            <div class="threshold-row"><span class="accent-teal">4 – 5 分 · 优质信号</span><span class="mono-val">按规则挂止损单触发</span></div>
+            <div class="threshold-row"><strong>2 – 3 分 · 一般信号</strong><span class="mono-val">只做顺势 / 等二次确认</span></div>
+            <div class="threshold-row"><span class="accent-red">0 – 1 分 · 噪音陷阱</span><span class="mono-val">直接放弃，空仓观望</span></div>
+          </div>
+        </div>
+        <ol class="band-steps">
+          <li><strong>信号 K 线颜色顺向吗？</strong> 初学者做多是否收阳线、做空是否收阴线（而非逆色十字星）？</li>
+          <li><strong>是否位于关键位置？</strong> 是否正好落在 <span class="mono-val">20EMA</span>、趋势线、前区间边界或双顶/双底位置？</li>
+          <li><strong>是否避开了铁丝网？</strong> 信号之前是否没有超过 3 根高度重叠的水平小 K 线？</li>
+          <li><strong>止损空间合理吗？</strong> 信号 K 线（尤其外包 K）高度是否在正常波幅内，不至于止损过大？</li>
+          <li><strong>前方空间畅通吗？</strong> 入场点到最近强阻力/支撑的距离，是否至少覆盖 <span class="mono-val">1.5~2</span> 倍止损？</li>
+        </ol>
+      </div>
+    </section>
+
+    <blockquote class="pull-quote">
+      <p>“初学者应该只做顺势交易，且只在信号 K 线本身也是顺向趋势 K 线时入场。等待完美的信号往往错失行情，但放弃糟糕背景下的信号能保住本金。”</p>
+      <footer>—— Al Brooks《高级趋势技术分析》第 5–7 章核心原则提炼</footer>
+    </blockquote>
+
+    <section class="source-sec">
+      <h2>参考资料与体系锚点</h2>
+      <ol class="source-list">
+        <li>Al Brooks，《高级趋势技术分析》，第 5 章（信号 K 线）、第 6 章（双 K 线与三 K 线反转）、第 7 章（外包 K 线与双外包形态）。</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
