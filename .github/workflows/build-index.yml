@@ -5,6 +5,7 @@ on:
     branches: [ main, master ]
     paths:
       - 'chapters/*.html'
+      - '.github/workflows/build-index.yml'
   workflow_dispatch:
 
 permissions:
