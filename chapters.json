@@ -22,5 +22,13 @@
     "title": "内包 K、外包 K 与反转信号",
     "summary": "拆解 ii/iii、ioi、外包 K 与双 K 线反转的微观博弈结构、背景过滤铁律与高胜率入场点。",
     "file": "chapters/03-inside-bars.html"
+  },
+  {
+    "id": "04-breakouts-and-failures",
+    "num": "04",
+    "category": "市场结构",
+    "title": "真突破、假突破与失败的假突破",
+    "summary": "拆解突破后的三种演化路径、识别多空双边被套陷阱，并建立 5 项盘中快速诊断与刻意练习体系。",
+    "file": "chapters/04-breakouts-and-failures.html"
   }
 ]
