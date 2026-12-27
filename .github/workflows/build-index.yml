@@ -23,7 +23,7 @@ jobs:
           import glob, json, os, re
 
           def extract_meta(html, name, fallback=""):
-              pattern = rf'<meta\s+name=["']{re.escape(name)}["']\s+content=["']([^"']*)["']'
+              pattern = rf"""<meta\s+name=["']{re.escape(name)}["']\s+content=["']([^"']*)["']"""
               m = re.search(pattern, html, re.IGNORECASE)
               return m.group(1).strip() if m else fallback
 
