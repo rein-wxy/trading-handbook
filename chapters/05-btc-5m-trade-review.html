@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 05 · BTC 5m 量价复盘与盘中入场破局</title>
+
+  <!-- GitHub Actions Auto-Indexing Metadata -->
+  <meta name="chapter-id" content="05-btc-5m-trade-review">
+  <meta name="chapter-num" content="05">
+  <meta name="chapter-category" content="实战复盘">
+  <meta name="chapter-title" content="BTC 5m 量价复盘与盘中入场破局">
+  <meta name="chapter-summary" content="结合阿布趋势性交易区间与量价结构，拆解 BTC 5 分钟线三大关键区间，破解事后找理论与盘中难入场的执行痛点。">
+
+  <!-- Optional Editorial Typography with Clean System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       TIER 3 UTILITARIAN EDITORIAL PRINT DESIGN SYSTEM
+       Sharp 0px Geometry · Swiss Hairline Grid · A4 Print Ready
+       ========================================================================== */
+    :root {
+      --bg-paper: #FFFFFF;
+      --bg-band: #F1F5F9;
+      --ink-primary: #0F172A;
+      --ink-body: #334155;
+      --ink-muted: #475569;
+      --border-hairline: #CBD5E1;
+      --accent-teal: #0F766E;
+      --accent-teal-dark: #0D4F4B;
+      --accent-crimson: #B91C1C;
+      --accent-crimson-dark: #881313;
+
+      --font-display: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-body: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --pad-x: clamp(20px, 5vw, 64px);
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-body);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    /* Typography Helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--ink-primary);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0 0 1rem 0;
+    }
+
+    .mono-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-teal { color: var(--accent-teal); }
+    .text-crimson { color: var(--accent-crimson); }
+    .text-ink { color: var(--ink-primary); }
+    .text-muted { color: var(--ink-muted); }
+
+    /* Container & 12-Column Responsive Grid */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 32px;
+      row-gap: 24px;
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-8  { grid-column: span 8; }
+    .span-7  { grid-column: span 7; }
+    .span-5  { grid-column: span 5; }
+    .span-4  { grid-column: span 4; }
+
+    /* Top Utility Bar (Print Button) */
+    .top-bar {
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 12px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .top-bar-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .print-btn {
+      appearance: none;
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      padding: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .print-btn:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      background-color: #F8FAFC;
+    }
+
+    /* Section Spacing */
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .section-intro {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 78ch;
+      margin-bottom: 28px;
+    }
+
+    /* 1. Compact Answer-First Hero */
+    .hero {
+      padding: 44px 0 40px 0;
+      border-bottom: 2px solid var(--ink-primary);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-teal);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 16px;
+    }
+
+    .hero-deck {
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--ink-body);
+      margin-bottom: 0;
+    }
+
+    .hero-metric-box {
+      border-left: 1px solid var(--border-hairline);
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .metric-big {
+      font-family: var(--font-mono);
+      font-size: clamp(32px, 3.6vw, 42px);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--accent-teal);
+      margin-bottom: 12px;
+    }
+
+    .metric-note {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* 2. Interactive SVG Schematic */
+    .figure-wrap {
+      margin: 0;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+    }
+
+    .svg-stage-container {
+      width: 100%;
+      overflow-x: auto;
+      padding: 16px 16px 8px 16px;
+      background: var(--bg-paper);
+    }
+
+    .schematic-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 620px;
+    }
+
+    /* Pure-CSS Hover Focus on SVG Columns */
+    .schematic-svg .stage-col {
+      transition: opacity 0.2s ease;
+      cursor: crosshair;
+    }
+
+    .schematic-svg:hover .stage-col {
+      opacity: 0.25;
+    }
+
+    .schematic-svg .stage-col:hover {
+      opacity: 1;
+    }
+
+    .figure-caption {
+      border-top: 1px solid var(--border-hairline);
+      background: #F8FAFC;
+      padding: 12px 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 3. Core Framework — 2-Column Open Hairline Grid */
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 36px;
+    }
+
+    .layer-item {
+      border-top: 2px solid var(--accent-teal);
+      padding-top: 18px;
+      break-inside: avoid;
+    }
+
+    .layer-item.is-crimson {
+      border-top-color: var(--accent-crimson);
+    }
+
+    .layer-lead {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent-teal);
+      margin-bottom: 6px;
+    }
+
+    .layer-item.is-crimson .layer-lead {
+      color: var(--accent-crimson);
+    }
+
+    .layer-item h3 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .layer-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .layer-list li {
+      margin-bottom: 8px;
+    }
+
+    .layer-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 4 & 6. Open Hairline Tables (No Zebra Stripes) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.hairline-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    table.hairline-table thead th {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      padding: 12px 14px 12px 0;
+      border-top: 2px solid var(--ink-primary);
+      border-bottom: 1px solid var(--ink-primary);
+      vertical-align: bottom;
+    }
+
+    table.hairline-table tbody td {
+      padding: 14px 14px 14px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--ink-body);
+    }
+
+    table.hairline-table tbody tr:last-child td {
+      border-bottom: 1px solid var(--ink-primary);
+    }
+
+    .col-key {
+      font-weight: 600;
+      color: var(--ink-primary);
+      min-width: 165px;
+    }
+
+    /* 5. Full-Bleed Tinted Rapid Diagnostic Band */
+    .full-band {
+      background-color: var(--bg-band);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 52px 0;
+      break-inside: avoid;
+    }
+
+    .threshold-strip {
+      margin-top: 24px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .threshold-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .threshold-score {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .threshold-action {
+      font-size: 14px;
+      color: var(--ink-body);
+    }
+
+    .diagnostic-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .diagnostic-item {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .diag-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-teal);
+      padding-top: 2px;
+    }
+
+    .diag-body strong {
+      color: var(--ink-primary);
+    }
+
+    /* 7. Pull Quote & Source Note */
+    .pull-quote {
+      margin: 0 0 36px 0;
+      padding: 6px 0 6px 24px;
+      border-left: 3px solid var(--accent-teal);
+      break-inside: avoid;
+    }
+
+    .pull-quote p {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.75;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+    }
+
+    .pull-quote footer {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .source-box {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 24px;
+    }
+
+    .source-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .source-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .span-8, .span-7, .span-5, .span-4 {
+        grid-column: span 12;
+      }
+
+      .hero-metric-box {
+        border-left: none;
+        border-top: 1px solid var(--border-hairline);
+        padding-left: 0;
+        padding-top: 20px;
+      }
+
+      .layer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    /* ==========================================================================
+       A4 PRINT MEDIA RULES
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 8mm;
+      }
+
+      body {
+        font-size: 10.5pt;
+        line-height: 1.55;
+        color: #000000;
+        background: #FFFFFF;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .hero {
+        padding: 16px 0 20px 0;
+      }
+
+      .section {
+        padding: 24px 0;
+      }
+
+      .full-band {
+        padding: 24px 16px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      figure, table, .layer-item, .full-band, .pull-quote, .source-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .schematic-svg {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar no-print">
+    <div class="container top-bar-inner">
+      <span class="top-bar-meta">TRADING HANDBOOK · 交易策略与市场研究知识库</span>
+      <button type="button" class="print-btn" onclick="window.print()">打印 / 导出 A4 手册</button>
+    </div>
+  </div>
+
+  <!-- 1. Compact Answer-First Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="grid-12">
+        <div class="span-8">
+          <div class="hero-eyebrow">CHAPTER 05 · 实战复盘 · BTC/USD 5M PERPETUAL</div>
+          <h1>BTC 5分钟线量价复盘：破解“事后找理论、盘中难入场”</h1>
+          <p class="hero-deck">
+            结合阿布（Al Brooks）“趋势性交易区间”与 VRVP 量价结构，完整复盘 BTC 5 分钟线从底部收敛蓄势、中段宽幅扫损到高位双顶衰竭反转的全过程。将复盘视角从“事后反推最高点”彻底切换为“盘中状态定性 + If-Then 客观剧本”。
+          </p>
+        </div>
+        <aside class="span-4 hero-metric-box">
+          <span class="metric-label">盘中核心破局锚点</span>
+          <div class="metric-big">1×MM / L2</div>
+          <p class="metric-note">
+            收敛突破用 <span class="mono-val">+1 Tick</span> 止损单拿 1 倍等距；高位反转放弃猜顶，只做破位大阴半仓跟进或回踩 <span class="mono-val">20EMA</span> 的低 2 主力空点。
+          </p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. Signature Interactive SVG Schematic -->
+    <section class="section">
+      <div class="container">
+        <span class="section-eyebrow">FIG 05.1 · PRICE ACTION SCHEMATIC</span>
+        <h2 class="section-title">BTC 5m 实战结构全貌：趋势性交易区间的三段式演变</h2>
+        <p class="section-intro">
+          盘面从左侧橙色收敛楔形突破走出 <span class="mono-val">1×等距</span> 后，进入中段宽幅震荡并在 <span class="mono-val">21:30</span> 美股开盘出现下沿真空扫损；随后价格推升至右侧蓝色高位窄幅交易区间（TTR），测试前高双顶压制与 VRVP 筹码上沿，最终以长实体大阴线砸穿均线与黑线确立 <span class="mono-val">Always In</span> 转空，反抽回踩 <span class="mono-val">20EMA</span> 给出低 2 黄金空点并展开主跌浪。
+        </p>
+
+        <figure class="figure-wrap">
+          <div class="svg-stage-container">
+            <svg class="schematic-svg" viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BTC 5分钟线趋势性交易区间三段式演变结构图">
+              <!-- Background Grid & Reference Lines -->
+              <rect x="0" y="0" width="720" height="400" fill="#FFFFFF" />
+
+              <!-- Vertical Zone Dividers -->
+              <line x1="225" y1="12" x2="225" y2="384" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="445" y1="12" x2="445" y2="384" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4" />
+
+              <!-- Global Horizontal Black POC / Range-Top Line (y=190) -->
+              <line x1="20" y1="190" x2="700" y2="190" stroke="#0F172A" stroke-width="1.25" />
+              <text x="24" y="182" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#0F172A">黑线支撑/阻力 (POC)</text>
+
+              <!-- Global 20EMA Dashed Curve -->
+              <path d="M 30 296 Q 95 292 150 282 T 225 212 T 315 218 T 385 206 T 455 156 T 535 128 T 590 176 T 640 232 T 692 318"
+                    fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 3" />
+              <text x="34" y="346" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#475569">--- 20EMA</text>
+
+              <!-- ============================================================
+                   ZONE 1: 左侧橙色收敛区间 (x: 20..225)
+                   ============================================================ -->
+              <g class="stage-col">
+                <title>阶段 1：左侧橙色收敛区间（15:00 突破做多，+1 Tick 止损单进场，1 倍等距止盈）</title>
+                <!-- Hover Hitbox -->
+                <rect x="20" y="12" width="205" height="372" fill="transparent" />
+
+                <!-- Zone Header -->
+                <text x="28" y="30" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">1. 左侧橙色收敛区间 (15:00)</text>
+
+                <!-- Orange Converging Wedge -->
+                <polygon points="36,266 150,276 150,294 36,312" fill="#FEF3C7" fill-opacity="0.75" stroke="#D97706" stroke-width="1" />
+
+                <!-- Candles inside Wedge -->
+                <line x1="50" y1="270" x2="50" y2="306" stroke="#B91C1C" stroke-width="1.2" />
+                <rect x="47" y="276" width="6" height="22" fill="#B91C1C" />
+
+                <line x1="68" y1="274" x2="68" y2="304" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="65" y="280" width="6" height="18" fill="#0F766E" />
+
+                <line x1="86" y1="272" x2="86" y2="300" stroke="#B91C1C" stroke-width="1.2" />
+                <rect x="83" y="278" width="6" height="16" fill="#B91C1C" />
+
+                <line x1="104" y1="276" x2="104" y2="298" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="101" y="280" width="6" height="13" fill="#0F766E" />
+
+                <line x1="122" y1="278" x2="122" y2="296" stroke="#B91C1C" stroke-width="1.2" />
+                <rect x="119" y="282" width="6" height="10" fill="#B91C1C" />
+
+                <line x1="140" y1="277" x2="140" y2="292" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="137" y="280" width="6" height="9" fill="#0F766E" />
+
+                <!-- Bull Breakout Candle -->
+                <line x1="158" y1="242" x2="158" y2="286" stroke="#0F766E" stroke-width="1.4" />
+                <rect x="154" y="246" width="8" height="36" fill="#0F766E" />
+
+                <!-- Follow-through Bull Bars to 1xMM -->
+                <line x1="174" y1="216" x2="174" y2="250" stroke="#0F766E" stroke-width="1.4" />
+                <rect x="170" y="220" width="8" height="26" fill="#0F766E" />
+
+                <line x1="190" y1="194" x2="190" y2="226" stroke="#0F766E" stroke-width="1.4" />
+                <rect x="186" y="198" width="8" height="22" fill="#0F766E" />
+
+                <line x1="206" y1="186" x2="206" y2="208" stroke="#B91C1C" stroke-width="1.2" />
+                <rect x="203" y="192" width="6" height="10" fill="#B91C1C" />
+
+                <!-- +1 Tick Callout -->
+                <line x1="146" y1="242" x2="164" y2="242" stroke="#0F766E" stroke-width="1.2" />
+                <line x1="138" y1="242" x2="112" y2="226" stroke="#0F766E" stroke-width="1" />
+                <text x="32" y="220" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#0F766E">+1 Tick 止损入场</text>
+
+                <!-- 1xMM Target Line -->
+                <line x1="156" y1="162" x2="218" y2="162" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 3" />
+                <text x="156" y="154" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#0F766E">1×等距止盈</text>
+              </g>
+
+              <!-- ============================================================
+                   ZONE 2: 中段宽幅震荡 (x: 225..445)
+                   ============================================================ -->
+              <g class="stage-col">
+                <title>阶段 2：中段宽幅震荡（21:30 美股开盘急跌至区间下沿，属于真空扫损，忌追空）</title>
+                <!-- Hover Hitbox -->
+                <rect x="225" y="12" width="220" height="372" fill="transparent" />
+
+                <!-- Zone Header -->
+                <text x="236" y="30" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#334155">2. 中段宽幅震荡 (21:30 急跌)</text>
+
+                <!-- Wide Range Box -->
+                <rect x="236" y="190" width="198" height="104" fill="#F1F5F9" fill-opacity="0.55" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3" />
+
+                <!-- Range Oscillations -->
+                <line x1="250" y1="184" x2="250" y2="214" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="247" y="190" width="6" height="16" fill="#0F766E" />
+
+                <line x1="268" y1="174" x2="268" y2="206" stroke="#B91C1C" stroke-width="1.2" />
+                <rect x="265" y="180" width="6" height="18" fill="#B91C1C" />
+
+                <line x1="286" y1="188" x2="286" y2="218" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="283" y="194" width="6" height="16" fill="#0F766E" />
+
+                <line x1="304" y1="194" x2="304" y2="226" stroke="#B91C1C" stroke-width="1.2" />
+                <rect x="301" y="200" width="6" height="20" fill="#B91C1C" />
+
+                <!-- 21:30 Sharp Crimson Flush Spike -->
+                <line x1="322" y1="214" x2="322" y2="294" stroke="#B91C1C" stroke-width="1.6" />
+                <rect x="318" y="218" width="8" height="68" fill="#B91C1C" />
+
+                <!-- Snap-back Candles -->
+                <line x1="340" y1="238" x2="340" y2="290" stroke="#0F766E" stroke-width="1.4" />
+                <rect x="336" y="244" width="8" height="38" fill="#0F766E" />
+
+                <line x1="358" y1="204" x2="358" y2="248" stroke="#0F766E" stroke-width="1.4" />
+                <rect x="354" y="210" width="8" height="32" fill="#0F766E" />
+
+                <line x1="376" y1="188" x2="376" y2="216" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="373" y="194" width="6" height="16" fill="#0F766E" />
+
+                <line x1="394" y1="180" x2="394" y2="208" stroke="#B91C1C" stroke-width="1.2" />
+                <rect x="391" y="186" width="6" height="14" fill="#B91C1C" />
+
+                <line x1="412" y1="166" x2="412" y2="196" stroke="#0F766E" stroke-width="1.4" />
+                <rect x="408" y="170" width="8" height="22" fill="#0F766E" />
+
+                <line x1="428" y1="142" x2="428" y2="176" stroke="#0F766E" stroke-width="1.4" />
+                <rect x="424" y="146" width="8" height="24" fill="#0F766E" />
+
+                <!-- 21:30 Callout -->
+                <line x1="322" y1="296" x2="322" y2="314" stroke="#B91C1C" stroke-width="1" />
+                <text x="332" y="330" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#B91C1C">21:30 真空扫损（忌追空）</text>
+              </g>
+
+              <!-- ============================================================
+                   ZONE 3: 右侧蓝色高位方框与反转主跌 (x: 445..700)
+                   ============================================================ -->
+              <g class="stage-col">
+                <title>阶段 3：右侧蓝色高位方框（双顶压制 + VRVP 边缘，大阴线砸穿确立 Always In 转空，回踩 20EMA 低 2 黄金空点）</title>
+                <!-- Hover Hitbox -->
+                <rect x="445" y="12" width="255" height="372" fill="transparent" />
+
+                <!-- Zone Header -->
+                <text x="456" y="30" font-family="Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">3. 右侧蓝色高位方框 (反转主跌)</text>
+
+                <!-- Blue High-Level TTR Box -->
+                <rect x="458" y="88" width="96" height="52" fill="#EFF6FF" fill-opacity="0.8" stroke="#1D4ED8" stroke-width="1.4" />
+                <text x="506" y="76" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#1D4ED8">双顶压制 + VRVP 边缘</text>
+
+                <!-- Candles inside Blue Box -->
+                <line x1="470" y1="96" x2="470" y2="134" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="467" y="102" width="6" height="24" fill="#0F766E" />
+
+                <line x1="486" y1="94" x2="486" y2="126" stroke="#B91C1C" stroke-width="1.2" />
+                <rect x="483" y="100" width="6" height="18" fill="#B91C1C" />
+
+                <line x1="502" y1="98" x2="502" y2="128" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="499" y="104" width="6" height="16" fill="#0F766E" />
+
+                <line x1="518" y1="92" x2="518" y2="124" stroke="#B91C1C" stroke-width="1.2" />
+                <rect x="515" y="98" width="6" height="18" fill="#B91C1C" />
+
+                <line x1="534" y1="96" x2="534" y2="132" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="531" y="104" width="6" height="16" fill="#0F766E" />
+
+                <!-- Massive Bear Engulfing Breakout Candle -->
+                <line x1="564" y1="94" x2="564" y2="244" stroke="#B91C1C" stroke-width="1.8" />
+                <rect x="559" y="100" width="10" height="136" fill="#B91C1C" />
+
+                <!-- Always In Bear Callout -->
+                <line x1="571" y1="128" x2="588" y2="120" stroke="#B91C1C" stroke-width="1" />
+                <text x="592" y="118" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="600" fill="#B91C1C">Always In 转空</text>
+                <text x="592" y="134" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#475569">破位收盘半仓追进</text>
+
+                <!-- Bounce / Pullback to 20EMA & Black Line -->
+                <line x1="582" y1="210" x2="582" y2="240" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="579" y="216" width="6" height="18" fill="#0F766E" />
+
+                <line x1="598" y1="194" x2="598" y2="222" stroke="#0F766E" stroke-width="1.2" />
+                <rect x="595" y="198" width="6" height="18" fill="#0F766E" />
+
+                <!-- L2 Rejection Bear Bar at 20EMA / Black Line -->
+                <line x1="614" y1="184" x2="614" y2="232" stroke="#B91C1C" stroke-width="1.5" />
+                <rect x="610" y="200" width="8" height="28" fill="#B91C1C" />
+
+                <!-- L2 Callout -->
+                <line x1="614" y1="182" x2="626" y2="168" stroke="#0F766E" stroke-width="1" />
+                <text x="618" y="164" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#0F766E">低 2 回踩 · 黄金空点</text>
+
+                <!-- Main Downtrend Cascading Bars -->
+                <line x1="632" y1="224" x2="632" y2="274" stroke="#B91C1C" stroke-width="1.5" />
+                <rect x="628" y="228" width="8" height="40" fill="#B91C1C" />
+
+                <line x1="650" y1="262" x2="650" y2="312" stroke="#B91C1C" stroke-width="1.5" />
+                <rect x="646" y="268" width="8" height="38" fill="#B91C1C" />
+
+                <line x1="668" y1="296" x2="668" y2="344" stroke="#B91C1C" stroke-width="1.5" />
+                <rect x="664" y="302" width="8" height="36" fill="#B91C1C" />
+
+                <line x1="686" y1="328" x2="686" y2="372" stroke="#B91C1C" stroke-width="1.5" />
+                <rect x="682" y="334" width="8" height="32" fill="#B91C1C" />
+              </g>
+            </svg>
+          </div>
+          <figcaption class="figure-caption">
+            <span><strong>交互提示：</strong>将鼠标悬停于任意阶段列，可聚焦高亮该区间的量价结构与执行锚点。</span>
+            <span class="mono-val">BTC/USD · 5M · 20EMA + POC</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Core Framework — 2-Column Open Hairline Grid -->
+    <section class="section">
+      <div class="container">
+        <span class="section-eyebrow">SECTION 02 · CORE EXECUTION RULES</span>
+        <h2 class="section-title">四大复盘破局铁律：把“事后理论”翻译为“盘中剧本”</h2>
+        <p class="section-intro">
+          复盘时我们拿着结果反推最早的入场点，但盘中只有当下的 K 线。将以下四条铁律固化为机械化触发器，彻底消除临盘犹豫。
+        </p>
+
+        <div class="layer-grid">
+          <!-- Card 01 (Teal) -->
+          <article class="layer-item">
+            <div class="layer-lead">法则 01 · 收敛突破订单逻辑</div>
+            <h3>停止摇摆：+1 Tick 止损单 vs 中值限价单</h3>
+            <ul class="layer-list">
+              <li><strong>止损单（高点上方 1 Tick）</strong>：顺势追进，“风从背后吹来”，追求<strong>胜率</strong>，适合明确突破收敛区间的饱满阳线。</li>
+              <li><strong>限价单（取中值/回踩）</strong>：逆向接针，追求<strong>盈亏比</strong>，但实盘极易因恐惧手软或踏空；首选 <span class="mono-val">+1 Tick</span> 或等突破回踩（<span class="mono-val">H1/H2</span>）。</li>
+            </ul>
+          </article>
+
+          <!-- Card 02 (Teal) -->
+          <article class="layer-item">
+            <div class="layer-lead">法则 02 · 市场惰性与真空测试</div>
+            <h3>区间下沿绝不追空，识别时间节点扫损</h3>
+            <ul class="layer-list">
+              <li><strong>80% 突破失败率</strong>：交易区间内绝大多数突破都会被磁力拉回，<span class="mono-val">21:30</span> 美股开盘大阴线直接砸在支撑位，追空胜率最低。</li>
+              <li><strong>尾盘磁力回测</strong>：趋势性交易区间到达 <span class="mono-val">1×等距</span> 后形成第二区间，后半段高概率回撤并刺入前区间，忌在高位追多。</li>
+            </ul>
+          </article>
+
+          <!-- Card 03 (Crimson) -->
+          <article class="layer-item is-crimson">
+            <div class="layer-lead">法则 03 · 高位方框反转破局</div>
+            <h3>放弃方框内猜顶，紧盯“大阴破位”两类客观买点</h3>
+            <ul class="layer-list">
+              <li><strong>模式 A（突破收盘半仓跟进）</strong>：大阴线吞没蓝色方框、砸穿 <span class="mono-val">20EMA</span> 与黑线瞬间，<span class="mono-val">Always In</span> 转空；若止损远，<strong>仓位减半</strong>以确保留在趋势车上。</li>
+              <li><strong>模式 B（低 2 回踩主力空点）</strong>：破位后不追空，死等反抽回踩黑线与 <span class="mono-val">20EMA</span> 收长上影阴线（<span class="mono-val">L2</span>），低点下方 <span class="mono-val">1 Tick</span> 挂单——胜率极高、止损极小。</li>
+            </ul>
+          </article>
+
+          <!-- Card 04 (Crimson) -->
+          <article class="layer-item is-crimson">
+            <div class="layer-lead">法则 04 · 临盘决策流重构</div>
+            <h3>戒掉“找理论依据”，改用“状态 + If-Then 剧本”</h3>
+            <ul class="layer-list">
+              <li><strong>盘中找依据必犹豫</strong>：市场任何时刻同时存在多空理由。看到高位蓝色方框直接定性为“高位 TTR”，不猜方向。</li>
+              <li><strong>写死 If-Then 触发器</strong>：如果向下实体大阴跌破方框与均线，则只执行空头剧本；中轴 <span class="mono-val">50%</span> 磁力区与铁丝网（3 根以上重叠十字星）一律空仓。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Trade Review Matrix — Open Hairline Table -->
+    <section class="section">
+      <div class="container">
+        <span class="section-eyebrow">SECTION 03 · TRADE REVIEW MATRIX</span>
+        <h2 class="section-title">本次 BTC 5m 复盘标注与实盘纠偏对照表</h2>
+
+        <div class="table-wrap">
+          <table class="hairline-table">
+            <thead>
+              <tr>
+                <th>关键区间 / 盘面表象</th>
+                <th>你的原始标注与困惑</th>
+                <th>价格行为真相</th>
+                <th>实盘标准执行动作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key"><span class="mono-val">15:00</span> 左侧橙色收敛区间</td>
+                <td>振幅减小、均线无新低、破区间；纠结高点 <span class="mono-val">+1 Tick</span> 还是取中值</td>
+                <td>标准突破前蓄势，突破后走 <span class="mono-val">1×等距</span> 目标位</td>
+                <td>信号 K 高点 <span class="mono-val">+1 Tick</span> 止损单做多，<span class="mono-val">1×等距</span> 处分批止盈</td>
+              </tr>
+              <tr>
+                <td class="col-key"><span class="mono-val">21:30</span> 中段宽幅震荡急跌</td>
+                <td>受美股开盘影响，意识到区间下方做空被动</td>
+                <td>市场惰性下的真空测试与扫损，支撑位追空胜率极低</td>
+                <td>坚决不在区间下沿追空，待迅速拉回后按震荡对待</td>
+              </tr>
+              <tr>
+                <td class="col-key"><span class="mono-val">03:00–05:30</span> 蓝色高位方框</td>
+                <td>盘中看着仍像多头，找不到做空入场点，事后看才像双顶</td>
+                <td>高位窄幅交易区间（TTR）+ 前高双顶压制 + VRVP 筹码上沿</td>
+                <td>方框内贴均线确实偏多，绝不提前猜顶，保持观望写好剧本</td>
+              </tr>
+              <tr>
+                <td class="col-key">破位大阴线与随后反抽</td>
+                <td>大阴线确立反转但太长不敢追，事后复盘觉得可惜</td>
+                <td><span class="mono-val">Always In</span> 方向瞬间转空，随后反抽精准回踩 <span class="mono-val">20EMA</span> 与黑线</td>
+                <td>大阴收盘半仓市价跟进，或等反抽收阴（<span class="mono-val">L2</span>）低点下 <span class="mono-val">1 Tick</span> 重仓空</td>
+              </tr>
+              <tr>
+                <td class="col-key">区间中轴 <span class="mono-val">50%</span> 与铁丝网</td>
+                <td>容易在横盘重叠区被反复扫损</td>
+                <td>多空 <span class="mono-val">50/50</span> 博弈区，任何单一信号 K 线均无意义</td>
+                <td>主动过滤噪音，绝对空仓禁区</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Full-Bleed Tinted Rapid Diagnostic Band -->
+    <section class="full-band">
+      <div class="container">
+        <div class="grid-12">
+          <!-- Left Column (span-5) -->
+          <div class="span-5">
+            <span class="section-eyebrow">SECTION 04 · 30-SECOND DIAGNOSTIC</span>
+            <h2 class="section-title">临盘 5 问速检：30 秒完成市场状态定性</h2>
+            <p class="text-muted" style="font-size: 15px;">
+              每次准备下单前，对右侧 5 个问题打分（每满足 1 项得 <span class="mono-val">+1</span> 分），用客观分数替代临盘“找理论依据”。
+            </p>
+
+            <div class="threshold-strip">
+              <div class="threshold-row">
+                <span class="threshold-score text-teal">4 – 5 分 · 强趋势 / 明确破位</span>
+                <span class="threshold-action">只做顺势摆动（半仓跟进 / H2·L2）</span>
+              </div>
+              <div class="threshold-row">
+                <span class="threshold-score text-ink">2 – 3 分 · 通道 / 趋势性区间</span>
+                <span class="threshold-action">顺势低吸 + 1×等距极值止盈</span>
+              </div>
+              <div class="threshold-row">
+                <span class="threshold-score text-crimson">0 – 1 分 · 交易区间 / 铁丝网</span>
+                <span class="threshold-action">仅做边界二次信号 / 直接空仓</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (span-7) -->
+          <div class="span-7">
+            <ol class="diagnostic-list">
+              <li class="diagnostic-item">
+                <span class="diag-num">01</span>
+                <div class="diag-body">
+                  <strong>Always In 方向清晰吗？</strong> 强迫现在持仓，能否在 3 秒内毫不犹豫确定多空方向？（迫切感 = 趋势；困惑感 = 区间）
+                </div>
+              </li>
+              <li class="diagnostic-item">
+                <span class="diag-num">02</span>
+                <div class="diag-body">
+                  <strong>价格脱离 20EMA 了吗？</strong> 最近 10 根 K 线是否持续运行在 <span class="mono-val">20EMA</span> 单侧，而非反复穿越均线？
+                </div>
+              </li>
+              <li class="diagnostic-item">
+                <span class="diag-num">03</span>
+                <div class="diag-body">
+                  <strong>突破 K 线是否饱满？</strong> 最近的推进是否由连续 2–3 根实体饱满、影线短、低重叠的趋势 K 线驱动？
+                </div>
+              </li>
+              <li class="diagnostic-item">
+                <span class="diag-num">04</span>
+                <div class="diag-body">
+                  <strong>回撤幅度是否受控？</strong> 每次回调是否都在 1–3 根 K 线内结束，且未回补强突破 K 线的起点？
+                </div>
+              </li>
+              <li class="diagnostic-item">
+                <span class="diag-num">05</span>
+                <div class="diag-body">
+                  <strong>是否远离铁丝网与中轴？</strong> 当前价位是否处于清晰摆动边界或顺势回调位，而非横向重叠区中部？
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Deliberate Practice Section -->
+    <section class="section">
+      <div class="container">
+        <span class="section-eyebrow">SECTION 05 · DELIBERATE PRACTICE</span>
+        <h2 class="section-title">4 周盘中执行与状态感知刻意练习计划</h2>
+
+        <div class="table-wrap">
+          <table class="hairline-table">
+            <thead>
+              <tr>
+                <th>训练周期</th>
+                <th>核心目标</th>
+                <th>每日具体动作（25 分钟）</th>
+                <th>过关验收标准</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key">第 1 周 · 色块切图</td>
+                <td>一眼切分急速、通道与区间</td>
+                <td>裸 K + <span class="mono-val">20EMA</span>，每天给 3 张历史 5m 图用色块切分：突破、窄/宽通道、交易区间与铁丝网</td>
+                <td>30 秒内完成状态切分，不把宽幅通道误认作单边急速</td>
+              </tr>
+              <tr>
+                <td class="col-key">第 2 周 · 等距锚点</td>
+                <td>掌握趋势性交易区间与磁力回测</td>
+                <td>筛选开盘占日均波幅 <span class="mono-val">1/3~1/2</span> 的图表，手动画 <span class="mono-val">1×等距</span> 箱体，统计尾盘回测前区间的比例</td>
+                <td>突破瞬间画出预期箱体，克制在第二区间上沿追高</td>
+              </tr>
+              <tr>
+                <td class="col-key">第 3 周 · 过滤噪音</td>
+                <td>戒掉中轴区与首次突破追单</td>
+                <td>K 线回放盲测，屏蔽所有首次突破，只允许在回踩 <span class="mono-val">20EMA</span> 的 <span class="mono-val">H2/L2</span> 或边界二次信号模拟开仓</td>
+                <td>连续 5 天模拟盘实现中轴区与铁丝网零开仓</td>
+              </tr>
+              <tr>
+                <td class="col-key">第 4 周 · 实盘闭环</td>
+                <td>状态与分数决定仓位执行</td>
+                <td>极小仓位实盘，日志第一栏写明“当前状态 + 5 问得分 + If-Then 剧本”，周末按状态统计盈亏</td>
+                <td>沉淀至少 20 张标注市场状态与策略匹配的实战复盘卡</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Pull Quote & Source Note -->
+    <section class="section" style="border-bottom: none;">
+      <div class="container">
+        <blockquote class="pull-quote">
+          <p>“复盘时我们拿着结果反推最早的入场点，但盘中只有当下的 K 线。不确定性是市场的地心引力——只要你对方向感到困惑，就立刻把它当作交易区间来对待，等待市场用实体大 K 线或二次回踩亲自给出答案。”</p>
+          <footer>—— 结合 Al Brooks《高级趋势技术分析》与个人 BTC 5m 实战复盘提炼</footer>
+        </blockquote>
+
+        <div class="source-box">
+          <h3>参考资料与知识库锚点</h3>
+          <ol class="source-list">
+            <li>个人实战复盘记录：BTC/USD 5m 永续合约量价标注（<span class="mono-val">2026-12-28</span>）与《量价复盘与入场解惑》对话记录。</li>
+            <li>笔记本《交易策略与市场研究》历史学习笔记：《阿布价格行为》（市场状态四级谱系、趋势性交易区间与 4 周练习）。</li>
+            <li>Al Brooks，《高级趋势技术分析：价格行为交易系统之趋势分析》，引言（突破强势特征与市场惰性）、第 15 章（通道）、第 21 章（急速与通道）、第 22 章（趋势性交易区间交易日）。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
