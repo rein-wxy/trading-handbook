@@ -30,5 +30,13 @@
     "title": "真突破、假突破与失败的假突破",
     "summary": "拆解突破后的三种演化路径、识别多空双边被套陷阱，并建立 5 项盘中快速诊断与刻意练习体系。",
     "file": "chapters/04-breakouts-and-failures.html"
+  },
+  {
+    "id": "05-btc-5m-trade-review",
+    "num": "05",
+    "category": "实战复盘",
+    "title": "BTC 5m 量价复盘与盘中入场破局",
+    "summary": "结合阿布趋势性交易区间与量价结构，拆解 BTC 5 分钟线三大关键区间，破解事后找理论与盘中难入场的执行痛点。",
+    "file": "chapters/05-btc-5m-trade-review.html"
   }
 ]
