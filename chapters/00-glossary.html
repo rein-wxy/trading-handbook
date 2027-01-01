@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>00 · 核心结构图谱与高频术语表 | 阿布价格行为知识库</title>
+
+  <!-- Auto-Index Metadata Block -->
+  <meta name="chapter-id" content="00-glossary">
+  <meta name="chapter-num" content="00">
+  <meta name="chapter-category" content="市场结构">
+  <meta name="chapter-title" content="核心结构图谱与高频术语表">
+  <meta name="chapter-summary" content="先用 6 大关键结构图谱立骨架，再用 15 张形态图解 + 10 项纯文字概念构建可实时检索的阿布价格行为速查词典。">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+    :root {
+      --bg-paper: #FFFFFF;
+      --bg-band: #F1F5F9;
+      --ink-primary: #0F172A;
+      --ink-body: #334155;
+      --ink-muted: #475569;
+      --border-hair: #CBD5E1;
+      --teal: #0F766E;
+      --teal-dark: #0D4F4B;
+      --crimson: #B91C1C;
+      --crimson-dark: #881313;
+      --pad-x: clamp(20px, 5vw, 64px);
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      color: var(--ink-primary);
+      margin-top: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .mono-val {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.88em;
+      font-weight: 500;
+      color: var(--ink-primary);
+      background: var(--bg-band);
+      padding: 1px 5px;
+      border: 1px solid var(--border-hair);
+    }
+
+    .accent-teal { color: var(--teal-dark); font-weight: 700; }
+    .accent-red { color: var(--crimson-dark); font-weight: 700; }
+
+    .page-wrap {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .sec-s {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 44px var(--pad-x);
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .measure {
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    /* Hero 12-Column Split */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .hero-main {
+      grid-column: span 8;
+    }
+
+    .hero-main h1 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero-deck {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 660px;
+    }
+
+    .hero-stat {
+      grid-column: span 4;
+      border-left: 2px solid var(--ink-primary);
+      padding-left: 22px;
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+
+    .hero-stat-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(30px, 3.6vw, 42px);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+
+    .hero-stat-label {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* 6-Card Structural Visual Gallery */
+    .struct-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .struct-card {
+      border: 1px solid var(--border-hair);
+      border-top: 3px solid var(--teal);
+      background: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .struct-card.warn-card {
+      border-top-color: var(--crimson);
+    }
+
+    .struct-head {
+      padding: 12px 16px;
+      background: var(--bg-band);
+      border-bottom: 1px solid var(--border-hair);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .struct-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .struct-en {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .struct-svg-box {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-hair);
+      background: #FFFFFF;
+    }
+
+    .struct-svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .struct-body {
+      padding: 14px 16px 16px;
+      font-size: 14.5px;
+      line-height: 1.62;
+    }
+
+    .struct-body p {
+      margin: 0 0 8px 0;
+    }
+
+    .struct-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .exec-line {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+    }
+
+    .search-input {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 14px;
+      padding: 7px 12px;
+      border: 1px solid var(--border-hair);
+      color: var(--ink-primary);
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--teal);
+    }
+
+    /* Open Hairline Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.open-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left;
+    }
+
+    table.open-table thead th {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      border-top: 2px solid var(--ink-primary);
+      border-bottom: 1.5px solid var(--ink-primary);
+      padding: 12px 14px 12px 0;
+      white-space: nowrap;
+    }
+
+    table.open-table tbody td {
+      padding: 16px 14px 16px 0;
+      border-bottom: 1px solid var(--border-hair);
+      vertical-align: top;
+      line-height: 1.62;
+    }
+
+    table.open-table tbody tr:last-child td {
+      border-bottom: 1.5px solid var(--ink-primary);
+    }
+
+    .term-zh {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .term-en {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .tag-cat {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border: 1px solid var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .tag-cat.warn {
+      border-color: var(--crimson);
+      color: var(--crimson-dark);
+    }
+
+    .tag-cat.text-only {
+      border-color: var(--border-hair);
+      color: var(--ink-muted);
+      background: var(--bg-band);
+    }
+
+    .mini-svg-wrap {
+      width: 196px;
+      border: 1px solid var(--border-hair);
+      background: #FFFFFF;
+      padding: 4px;
+    }
+
+    .mini-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .concept-badge {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      background: var(--bg-band);
+      border-left: 2px solid var(--ink-muted);
+      padding: 4px 8px;
+      line-height: 1.5;
+      width: 196px;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 24px 0;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    /* Full-Bleed Rapid Diagnostic Band */
+    .full-band {
+      background: var(--bg-band);
+      border-bottom: 1px solid var(--border-hair);
+      padding: 48px var(--pad-x);
+    }
+
+    .band-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .band-intro {
+      grid-column: span 5;
+    }
+
+    .band-intro h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .threshold-strip {
+      margin-top: 20px;
+      border-top: 1.5px solid var(--ink-primary);
+    }
+
+    .threshold-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-hair);
+      font-size: 14px;
+    }
+
+    .band-steps {
+      grid-column: span 7;
+      list-style: none;
+      counter-reset: diag;
+      margin: 0;
+      padding: 0;
+    }
+
+    .band-steps li {
+      counter-increment: diag;
+      position: relative;
+      padding: 14px 0 14px 44px;
+      border-bottom: 1px solid var(--border-hair);
+      font-size: 15px;
+    }
+
+    .band-steps li:first-child {
+      border-top: 1px solid var(--border-hair);
+    }
+
+    .band-steps li::before {
+      content: "0" counter(diag);
+      position: absolute;
+      left: 0;
+      top: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--teal-dark);
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      max-width: 1140px;
+      margin: 44px auto;
+      padding: 8px var(--pad-x);
+    }
+
+    .pull-quote-inner {
+      border-left: 4px solid var(--teal);
+      padding: 6px 0 6px 24px;
+      max-width: 820px;
+    }
+
+    .pull-quote p {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0 0 8px 0;
+      line-height: 1.65;
+    }
+
+    .pull-quote footer {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Source Note */
+    .source-sec {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px var(--pad-x) 56px;
+      border-top: 1px solid var(--border-hair);
+    }
+
+    .source-sec h2 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .source-list li {
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 880px) {
+      .hero-main, .hero-stat, .band-intro, .band-steps {
+        grid-column: span 12;
+      }
+      .hero-stat {
+        border-left: none;
+        border-top: 2px solid var(--ink-primary);
+        padding-left: 0;
+        padding-top: 16px;
+      }
+      .struct-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 8mm;
+      }
+      body {
+        font-size: 10.5pt;
+        line-height: 1.5;
+      }
+      .sec-s, .full-band, .pull-quote, .source-sec {
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .filter-bar {
+        display: none !important;
+      }
+      .struct-card, .pull-quote, table.open-table tr {
+        break-inside: avoid;
+      }
+      table.open-table tbody tr {
+        display: table-row !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+
+    <!-- 1. HERO -->
+    <section class="sec-s">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="eyebrow">CHAPTER 00 · STRUCTURAL ARCHETYPES &amp; VISUAL GLOSSARY</div>
+          <h1>核心结构图谱与高频术语速查表</h1>
+          <p class="hero-deck">先看大结构骨架，再查微观形态与概念定义。遵循<strong>“能用图表就用图表，简单概念直接用文字”</strong>的原则，将阿布价格行为学最高频的 6 大关键市场结构与 25 个通用术语整合成单页实战词典。</p>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">6图 + 25词</div>
+          <div class="hero-stat-label"><strong>6 大关键结构图谱</strong> + <strong>15 张微观形态图解</strong><br>+ <strong>10 项纯文字核心概念</strong>（支持实时筛选）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PART I: 6 KEY STRUCTURAL ARCHETYPES -->
+    <section class="sec-s">
+      <div class="measure">
+        <div class="eyebrow">PART 01 · KEY MARKET STRUCTURES</div>
+        <h2>先立骨架：六大关键结构形态图谱</h2>
+        <p>任何单根 K 线脱离背景都没有意义。在查微观术语前，先用下面 6 张结构图把当前图表归类——它们覆盖了日内与波段行情中 <span class="mono-val">85%</span> 以上的真实走势。</p>
+      </div>
+
+      <div class="struct-grid">
+
+        <!-- STRUCT 1: Spike & Channel -->
+        <article class="struct-card">
+          <div class="struct-head">
+            <h3 class="struct-title">1. 急速与通道</h3>
+            <span class="struct-en">Spike &amp; Channel</span>
+          </div>
+          <div class="struct-svg-box">
+            <svg viewBox="0 0 340 165" role="img" aria-label="急速与通道结构图">
+              <!-- Spike bars -->
+              <line x1="30" y1="148" x2="30" y2="112" stroke="#0F766E" stroke-width="2"/><rect x="25" y="116" width="10" height="28" fill="#0F766E"/>
+              <line x1="48" y1="120" x2="48" y2="82" stroke="#0F766E" stroke-width="2"/><rect x="43" y="86" width="10" height="30" fill="#0F766E"/>
+              <line x1="66" y1="90" x2="66" y2="54" stroke="#0F766E" stroke-width="2"/><rect x="61" y="58" width="10" height="28" fill="#0F766E"/>
+              <text x="46" y="42" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700" fill="#0D4F4B">急速段 (Spike)</text>
+
+              <!-- Channel parallel lines -->
+              <line x1="82" y1="62" x2="246" y2="20" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="88" y1="106" x2="252" y2="64" stroke="#0F172A" stroke-width="1.3"/>
+
+              <!-- Channel price path -->
+              <polyline points="66,58 92,98 128,54 150,84 188,38 206,68 238,24" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+              <circle cx="92" cy="98" r="3.5" fill="#B91C1C"/>
+              <text x="108" y="124" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="#881313">通道起点</text>
+              <line x1="92" y1="98" x2="320" y2="98" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="3 3"/>
+
+              <!-- Breakdown & Test of channel start -->
+              <polyline points="238,24 264,74 282,58 308,98" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
+              <circle cx="308" cy="98" r="3.5" fill="#B91C1C"/>
+              <text x="292" y="118" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="600" fill="#881313">两段回测起点</text>
+            </svg>
+          </div>
+          <div class="struct-body">
+            <p><strong>结构真相：</strong>先由单边大实体突破确立方向（急速），随后动能放缓转入双向重叠推进（通道）。<strong>上升通道本质上是熊旗</strong>。</p>
+            <p class="exec-line"><strong>执行锚点：</strong>急速段只顺势追/回踩买；通道破位后，第一大概率目标是用两段式下跌<strong>回测通道起点</strong>并转入交易区间。</p>
+          </div>
+        </article>
+
+        <!-- STRUCT 2: Micro Channel -->
+        <article class="struct-card">
+          <div class="struct-head">
+            <h3 class="struct-title">2. 微型通道与窄幅通道</h3>
+            <span class="struct-en">Micro / Tight Channel</span>
+          </div>
+          <div class="struct-svg-box">
+            <svg viewBox="0 0 340 165" role="img" aria-label="微型通道结构图">
+              <!-- Steep micro trendline -->
+              <line x1="32" y1="146" x2="188" y2="54" stroke="#0F766E" stroke-width="1.6"/>
+              <!-- Consecutive bars with no pullback (every low >= prior low) -->
+              <line x1="42" y1="138" x2="42" y2="114" stroke="#0F766E" stroke-width="2"/><rect x="37" y="118" width="10" height="16" fill="#0F766E"/>
+              <line x1="64" y1="126" x2="64" y2="100" stroke="#0F766E" stroke-width="2"/><rect x="59" y="104" width="10" height="18" fill="#0F766E"/>
+              <line x1="86" y1="112" x2="86" y2="88" stroke="#0F766E" stroke-width="2"/><rect x="81" y="92" width="10" height="16" fill="#0F766E"/>
+              <line x1="108" y1="100" x2="108" y2="74" stroke="#0F766E" stroke-width="2"/><rect x="103" y="78" width="10" height="18" fill="#0F766E"/>
+              <line x1="130" y1="86" x2="130" y2="62" stroke="#0F766E" stroke-width="2"/><rect x="125" y="66" width="10" height="16" fill="#0F766E"/>
+              <line x1="152" y1="74" x2="152" y2="48" stroke="#0F766E" stroke-width="2"/><rect x="147" y="52" width="10" height="18" fill="#0F766E"/>
+              <text x="86" y="42" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700" fill="#0D4F4B">无回调紧贴推进 (5–10+K)</text>
+
+              <!-- First break fails -->
+              <line x1="178" y1="56" x2="178" y2="86" stroke="#B91C1C" stroke-width="2"/><rect x="173" y="60" width="10" height="20" fill="#B91C1C"/>
+              <text x="192" y="104" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="#881313">首次破线 (H1)</text>
+
+              <!-- Immediate continuation -->
+              <line x1="204" y1="78" x2="204" y2="42" stroke="#0F766E" stroke-width="2"/><rect x="199" y="46" width="10" height="26" fill="#0F766E"/>
+              <line x1="226" y1="50" x2="226" y2="26" stroke="#0F766E" stroke-width="2"/><rect x="221" y="30" width="10" height="18" fill="#0F766E"/>
+              <text x="276" y="42" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="600" fill="#0D4F4B">80% 演变为顺势牛旗</text>
+              <text x="276" y="58" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="10.5" fill="#475569">大周期 = 单根急速趋势K</text>
+            </svg>
+          </div>
+          <div class="struct-body">
+            <p><strong>结构真相：</strong>连续 5 根以上 K 线几乎没有回调（每根低点不低于前低），代表买盘极度迫切，在大周期上等价于一波急速突破。</p>
+            <p class="exec-line"><strong>执行锚点：</strong><strong>严禁在首次破线时逆势摸顶</strong>；首次回调破线大概率失败，反而提供高胜率的顺势 <span class="mono-val">H1</span> 买入机会。</p>
+          </div>
+        </article>
+
+        <!-- STRUCT 3: Double Bottom Bull Flag & Breakout Pullback -->
+        <article class="struct-card">
+          <div class="struct-head">
+            <h3 class="struct-title">3. 双底牛旗与突破回调</h3>
+            <span class="struct-en">Double Bottom Flag &amp; BP</span>
+          </div>
+          <div class="struct-svg-box">
+            <svg viewBox="0 0 340 165" role="img" aria-label="双底牛旗与突破回调结构图">
+              <!-- Prior breakout resistance level -->
+              <line x1="20" y1="92" x2="320" y2="92" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="24" y="84" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="#475569">前高突破位 / 磁力支撑</text>
+
+              <!-- Breakout up -->
+              <polyline points="26,136 62,104 82,118 118,46" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+              <text x="118" y="36" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="#0D4F4B">有效突破</text>
+
+              <!-- Pullback forming Double Bottom Bull Flag -->
+              <polyline points="118,46 156,92 184,66 220,94" fill="none" stroke="#B91C1C" stroke-width="2"/>
+              <circle cx="156" cy="92" r="3.5" fill="#0F766E"/>
+              <circle cx="220" cy="94" r="3.5" fill="#0F766E"/>
+              <text x="156" y="112" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">底1</text>
+              <text x="220" y="114" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#0D4F4B">底2 (H2)</text>
+              <text x="188" y="136" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="#0D4F4B">双底牛旗 = 突破回调买点</text>
+
+              <!-- Continuation -->
+              <polyline points="220,94 268,42 308,22" fill="none" stroke="#0F766E" stroke-width="2.4"/>
+            </svg>
+          </div>
+          <div class="struct-body">
+            <p><strong>结构真相：</strong>双底牛旗本质上是<strong>以双底形式出现的低点抬升</strong>；两个底不必完全齐平，允许小幅误差（近似即可）。</p>
+            <p class="exec-line"><strong>执行锚点：</strong>当“突破回踩”与“两段式回调 <span class="mono-val">H2</span>”在关键支撑位共振时，在底 2 反转阳线上方 1 tick 挂止损买单。</p>
+          </div>
+        </article>
+
+        <!-- STRUCT 4: Wedge / Three-Push -->
+        <article class="struct-card warn-card">
+          <div class="struct-head">
+            <h3 class="struct-title">4. 三连推与楔形</h3>
+            <span class="struct-en">Wedge / Three-Push</span>
+          </div>
+          <div class="struct-svg-box">
+            <svg viewBox="0 0 340 165" role="img" aria-label="三连推与楔形结构图">
+              <!-- Converging wedge lines -->
+              <line x1="36" y1="88" x2="232" y2="26" stroke="#881313" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <line x1="36" y1="142" x2="236" y2="62" stroke="#0F172A" stroke-width="1.3"/>
+
+              <!-- 3 pushes -->
+              <polyline points="38,140 84,74 106,112 154,52 174,84 218,32" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+              <circle cx="84" cy="74" r="3.2" fill="#0F172A"/><text x="78" y="64" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">P1</text>
+              <circle cx="154" cy="52" r="3.2" fill="#0F172A"/><text x="148" y="42" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">P2</text>
+              <circle cx="218" cy="32" r="3.5" fill="#B91C1C"/><text x="218" y="20" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#881313">P3 楔形顶</text>
+
+              <!-- 2-leg reversal to wedge start -->
+              <line x1="38" y1="140" x2="322" y2="140" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="3 3"/>
+              <polyline points="218,32 252,96 274,78 308,138" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
+              <text x="278" y="156" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="600" fill="#881313">至少两段调整至楔形起点</text>
+            </svg>
+          </div>
+          <div class="struct-body">
+            <p><strong>结构真相：</strong>阿布将<strong>所有三连推（Three-Push）形态均视为楔形变体</strong>，无论两条斜线外观是否严格收敛。既可做反转顶底，也可做回调旗形（H3/L3）。</p>
+            <p class="exec-line"><strong>执行锚点：</strong>第三推出现反转信号 K 后，预期至少持续 <span class="mono-val">10+</span> 根 K 线的两段式反向运动，目标指向楔形起点。</p>
+          </div>
+        </article>
+
+        <!-- STRUCT 5: Trending Trading Ranges -->
+        <article class="struct-card">
+          <div class="struct-head">
+            <h3 class="struct-title">5. 趋势性交易区间</h3>
+            <span class="struct-en">Trending Trading Ranges</span>
+          </div>
+          <div class="struct-svg-box">
+            <svg viewBox="0 0 340 165" role="img" aria-label="趋势性交易区间结构图">
+              <!-- Range 1 -->
+              <rect x="20" y="96" width="96" height="48" fill="#F1F5F9" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <text x="68" y="157" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="600" fill="#475569">区间 1（开盘波幅 1/3–1/2）</text>
+              <polyline points="24,126 42,102 62,138 84,104 108,132" fill="none" stroke="#334155" stroke-width="1.8"/>
+
+              <!-- Breakout -->
+              <polyline points="108,132 134,54" fill="none" stroke="#0F766E" stroke-width="2.4"/>
+              <text x="116" y="72" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="#0D4F4B">突破</text>
+
+              <!-- Range 2 -->
+              <rect x="134" y="24" width="112" height="46" fill="#F1F5F9" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <text x="190" y="16" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="#0D4F4B">区间 2（1:1 等距抬升）</text>
+              <polyline points="134,54 156,28 180,66 206,30 238,62" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+
+              <!-- Late pullback testing Range 1 -->
+              <polyline points="238,62 276,104 298,84 316,98" fill="none" stroke="#B91C1C" stroke-width="2"/>
+              <line x1="116" y1="96" x2="322" y2="96" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="3 3"/>
+              <text x="284" y="124" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" font-weight="600" fill="#881313">回测前区间边界</text>
+            </svg>
+          </div>
+          <div class="struct-body">
+            <p><strong>结构真相：</strong>由短暂突破隔开的两个或多个水平区间；日线看似趋势，盘中却充满双向交易。前一个区间边界具有强磁力。</p>
+            <p class="exec-line"><strong>执行锚点：</strong>区间内高抛低吸；区间 2 成型后警惕尾盘回撤测试区间 1 上轨，若完全跌穿区间 1 则演变为反转日。</p>
+          </div>
+        </article>
+
+        <!-- STRUCT 6: Stairs & Shrinking Stairs -->
+        <article class="struct-card warn-card">
+          <div class="struct-head">
+            <h3 class="struct-title">6. 楼梯形态与缩梯</h3>
+            <span class="struct-en">Stairs &amp; Shrinking Stairs</span>
+          </div>
+          <div class="struct-svg-box">
+            <svg viewBox="0 0 340 165" role="img" aria-label="楼梯与缩梯形态结构图">
+              <!-- Wide channel -->
+              <line x1="22" y1="88" x2="262" y2="22" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="26" y1="150" x2="266" y2="84" stroke="#0F172A" stroke-width="1.2"/>
+
+              <!-- Wide overlapping swings with shrinking breakout heights -->
+              <polyline points="28,140 78,76 106,118 164,52 190,90 238,38" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+
+              <!-- Horizontal guides showing overlapping pullback below prior high -->
+              <line x1="78" y1="76" x2="122" y2="76" stroke="#475569" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="164" y1="52" x2="206" y2="52" stroke="#475569" stroke-width="1" stroke-dasharray="2 2"/>
+
+              <!-- Shrinking deltas -->
+              <text x="78" y="64" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">ΔP1</text>
+              <text x="164" y="42" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#0F172A">ΔP2</text>
+              <text x="238" y="28" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#881313">ΔP3 (缩梯)</text>
+
+              <!-- Reversal -->
+              <polyline points="238,38 274,104 294,86 318,136" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
+              <text x="148" y="156" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#881313">每次回撤均重叠前高 · ΔP3 &lt; ΔP2 &lt; ΔP1</text>
+            </svg>
+          </div>
+          <div class="struct-body">
+            <p><strong>结构真相：</strong>包含 3 个以上摆动的宽幅通道，每次突破新高后都会回撤跌回前突破点下方。若净突破幅度递减即为<strong>缩梯</strong>，表明动能枯竭。</p>
+            <p class="exec-line"><strong>执行锚点：</strong>宽幅重叠区可双向交易；出现缩梯第三推反转时放弃追高，准备捕捉跌破下轨的两段式调整。</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. PART II: HYBRID VISUAL + TEXT GLOSSARY -->
+    <section class="sec-s">
+      <div class="measure">
+        <div class="eyebrow">PART 02 · VISUAL-FIRST GLOSSARY (25 ENTRIES)</div>
+        <h2>图文混合高频术语词典（15 项图解 + 10 项纯文字）</h2>
+        <p>遵循<strong>“形态必配图，概念直给字”</strong>：带图形特征的术语全部附带微型 K 线图解（含关键触发线与 20EMA 锚点），纯逻辑与心法类术语直接给出精准定义与实盘动作。</p>
+      </div>
+
+      <div class="filter-bar" aria-label="术语筛选工具栏">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-filter="all" type="button">全部 (25)</button>
+          <button class="filter-btn" data-filter="visual" type="button">仅看带图形态 (15)</button>
+          <button class="filter-btn" data-filter="text" type="button">仅看纯文字概念 (10)</button>
+          <button class="filter-btn" data-filter="bar" type="button">微观 K 线信号</button>
+          <button class="filter-btn" data-filter="count" type="button">计数 / 缺口 / 突破</button>
+          <button class="filter-btn" data-filter="trap" type="button">陷阱与衰竭</button>
+        </div>
+        <input id="glossarySearch" class="search-input" type="search" placeholder="搜索术语、缩写（如 H2、ii、真空、Always In）..." aria-label="搜索术语">
+      </div>
+
+      <div class="table-wrap">
+        <table class="open-table" id="glossaryTable">
+          <thead>
+            <tr>
+              <th style="width: 21%;">术语（中 / 英）</th>
+              <th style="width: 23%;">形态图解 / 类型标识</th>
+              <th style="width: 30%;">核心定义与原著要点</th>
+              <th style="width: 26%;">临盘执行锚点</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- ==================== VISUAL ENTRIES (15) ==================== -->
+
+            <!-- V1: H1-H4 / L1-L4 -->
+            <tr data-type="visual" data-cat="count">
+              <td>
+                <span class="term-zh">高 1–4 / 低 1–4</span>
+                <span class="term-en">High 1–4 / Low 1–4</span>
+                <div class="tag-row"><span class="tag-cat">计数与突破</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="H1与H2回调计数图解">
+                    <path d="M 8 76 Q 90 66 172 44" fill="none" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="3 2"/>
+                    <text x="170" y="56" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#0F766E">20EMA</text>
+                    <line x1="22" y1="24" x2="22" y2="66" stroke="#0F766E" stroke-width="1.8"/><rect x="18" y="28" width="8" height="32" fill="#0F766E"/>
+                    <line x1="44" y1="30" x2="44" y2="54" stroke="#B91C1C" stroke-width="1.8"/><rect x="40" y="34" width="8" height="16" fill="#B91C1C"/>
+                    <line x1="66" y1="24" x2="66" y2="48" stroke="#0F766E" stroke-width="1.8"/><rect x="62" y="28" width="8" height="16" fill="#0F766E"/>
+                    <text x="66" y="18" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#0F766E">H1</text>
+                    <line x1="88" y1="34" x2="88" y2="64" stroke="#B91C1C" stroke-width="1.8"/><rect x="84" y="38" width="8" height="22" fill="#B91C1C"/>
+                    <line x1="110" y1="44" x2="110" y2="66" stroke="#0F766E" stroke-width="1.8"/><rect x="106" y="48" width="8" height="14" fill="#0F766E"/>
+                    <line x1="132" y1="22" x2="132" y2="54" stroke="#0F766E" stroke-width="2"/><rect x="128" y="26" width="8" height="24" fill="#0F766E"/>
+                    <text x="132" y="16" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#0D4F4B">H2</text>
+                    <line x1="100" y1="43" x2="142" y2="43" stroke="#0F172A" stroke-width="1" stroke-dasharray="2 2"/>
+                  </svg>
+                </div>
+              </td>
+              <td>阿布独创的回调波段计数法：上升回调中第 1/2/3/4 次出现高点高于前 K 高点即 <span class="mono-val">H1–H4</span>（下跌对称计为 <span class="mono-val">L1–L4</span>）。H2 对应两段式 ABC 回调，H3 常为楔形牛旗。</td>
+              <td>初学者死守顺势 <strong>H2 / L2</strong>；强趋势只给 H1；若 H4（或 L4）触发后迅速失败，代表原趋势彻底结束。</td>
+            </tr>
+
+            <!-- V2: Reversal Bar -->
+            <tr data-type="visual" data-cat="bar">
+              <td>
+                <span class="term-zh">反转 K 线</span>
+                <span class="term-en">Reversal Bar</span>
+                <div class="tag-row"><span class="tag-cat">微观信号</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="多头反转K线图解">
+                    <line x1="44" y1="16" x2="44" y2="56" stroke="#B91C1C" stroke-width="1.8"/><rect x="38" y="20" width="12" height="32" fill="#B91C1C"/>
+                    <line x1="76" y1="30" x2="76" y2="68" stroke="#B91C1C" stroke-width="1.8"/><rect x="70" y="34" width="12" height="30" fill="#B91C1C"/>
+                    <!-- Bull Reversal Bar -->
+                    <line x1="112" y1="34" x2="112" y2="80" stroke="#0F766E" stroke-width="2.2"/><rect x="106" y="36" width="12" height="20" fill="#0F766E"/>
+                    <line x1="94" y1="32" x2="162" y2="32" stroke="#0D4F4B" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <text x="142" y="26" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600" fill="#0D4F4B">+1 tick 买</text>
+                    <text x="144" y="74" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" fill="#475569">长下影 1/3–1/2</text>
+                  </svg>
+                </div>
+              </td>
+              <td>在摆动极值处试图扭转方向的单根信号 K。优质多头反转 K 具备：长下影线、收阳且收在高点附近、极短上影线，且与前 K 重叠度低。</td>
+              <td>强趋势中的孤立反转 K 极易失败；逆势做反转必须有趋势线突破、强支撑或二次入场配合。</td>
+            </tr>
+
+            <!-- V3: Two-Bar Reversal -->
+            <tr data-type="visual" data-cat="bar">
+              <td>
+                <span class="term-zh">双 K 线反转</span>
+                <span class="term-en">Two-Bar Reversal</span>
+                <div class="tag-row"><span class="tag-cat">微观信号</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="双K线反转图解">
+                    <line x1="58" y1="22" x2="58" y2="74" stroke="#B91C1C" stroke-width="2"/><rect x="50" y="26" width="16" height="44" fill="#B91C1C"/>
+                    <line x1="90" y1="26" x2="90" y2="76" stroke="#0F766E" stroke-width="2"/><rect x="82" y="30" width="16" height="42" fill="#0F766E"/>
+                    <line x1="40" y1="20" x2="168" y2="20" stroke="#0D4F4B" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <text x="136" y="15" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="700" fill="#0D4F4B">共同高点上方挂单</text>
+                    <text x="136" y="54" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" fill="#475569">大周期 = 单根反转K</text>
+                  </svg>
+                </div>
+              </td>
+              <td>两根方向相反、高度接近、分别收在相反极值的趋势 K 线（5m 图的双 K 反转等价于 10m/15m 图的一根标准反转 K）。</td>
+              <td><strong>防扫损铁律：</strong>若第二根极值略短于第一根，必须在两根 K 线<strong>共同最高点上方 / 共同最低点下方</strong> 1 tick 挂单。</td>
+            </tr>
+
+            <!-- V4: Inside Bar & ii -->
+            <tr data-type="visual" data-cat="bar">
+              <td>
+                <span class="term-zh">内包 K 与双内包</span>
+                <span class="term-en">Inside Bar (i / ii / iii)</span>
+                <div class="tag-row"><span class="tag-cat">微观信号</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="双内包ii图解">
+                    <line x1="46" y1="14" x2="46" y2="76" stroke="#0F766E" stroke-width="2"/><rect x="39" y="20" width="14" height="50" fill="#0F766E"/>
+                    <line x1="78" y1="28" x2="78" y2="62" stroke="#B91C1C" stroke-width="1.8"/><rect x="72" y="34" width="12" height="22" fill="#B91C1C"/>
+                    <line x1="106" y1="36" x2="106" y2="54" stroke="#0F766E" stroke-width="1.8"/><rect x="100" y="40" width="12" height="10" fill="#0F766E"/>
+                    <line x1="94" y1="34" x2="150" y2="34" stroke="#0D4F4B" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <text x="78" y="78" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#0F172A">i</text>
+                    <text x="106" y="78" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#0D4F4B">ii</text>
+                    <text x="148" y="48" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" fill="#0D4F4B">极窄止损</text>
+                  </svg>
+                </div>
+              </td>
+              <td>高低点完全处于前 K 范围内（允许一端持平）；连续两根递减内包构成 <span class="mono-val">ii</span> 突破模式，代表多空极度压缩蓄势。</td>
+              <td>强趋势回调至 20EMA 收出顺向小实体 <span class="mono-val">ii</span> 是极佳低风险买点；出现在漫长趋势末端则警惕沦为末端旗形。</td>
+            </tr>
+
+            <!-- V5: ioi -->
+            <tr data-type="visual" data-cat="bar">
+              <td>
+                <span class="term-zh">内外内</span>
+                <span class="term-en">ioi (Inside-Outside-Inside)</span>
+                <div class="tag-row"><span class="tag-cat">微观信号</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="内外内ioi图解">
+                    <line x1="34" y1="24" x2="34" y2="66" stroke="#0F766E" stroke-width="1.8"/><rect x="29" y="30" width="10" height="30" fill="#0F766E"/>
+                    <line x1="60" y1="32" x2="60" y2="56" stroke="#B91C1C" stroke-width="1.8"/><rect x="55" y="36" width="10" height="16" fill="#B91C1C"/>
+                    <line x1="88" y1="14" x2="88" y2="74" stroke="#0F766E" stroke-width="2"/><rect x="82" y="20" width="12" height="48" fill="#0F766E"/>
+                    <line x1="116" y1="28" x2="116" y2="58" stroke="#0F766E" stroke-width="1.8"/><rect x="111" y="34" width="10" height="18" fill="#0F766E"/>
+                    <line x1="106" y1="26" x2="160" y2="26" stroke="#0D4F4B" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <text x="60" y="82" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#475569">i</text>
+                    <text x="88" y="84" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#0F172A">o</text>
+                    <text x="116" y="82" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#0D4F4B">i</text>
+                    <text x="150" y="42" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" fill="#0D4F4B">洗盘后触发</text>
+                  </svg>
+                </div>
+              </td>
+              <td>内包 K → 外包 K → 再内包 K 的三 K 组合：中间的外包 K 双向扫损洗盘，最后的内包 K 再次收紧蓄势。</td>
+              <td>属于高胜率突破模式：在最后一根内包 K 外侧 1 tick 顺势挂止损单，另一端作为天然保护止损。</td>
+            </tr>
+
+            <!-- V6: Outside Bar -->
+            <tr data-type="visual" data-cat="bar">
+              <td>
+                <span class="term-zh">外包 K 与双外包</span>
+                <span class="term-en">Outside Bar (o / oo)</span>
+                <div class="tag-row"><span class="tag-cat">微观信号</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="外包K线图解">
+                    <line x1="56" y1="30" x2="56" y2="62" stroke="#0F766E" stroke-width="1.8"/><rect x="50" y="36" width="12" height="20" fill="#0F766E"/>
+                    <line x1="94" y1="12" x2="94" y2="78" stroke="#B91C1C" stroke-width="2.2"/><rect x="86" y="18" width="16" height="54" fill="#B91C1C"/>
+                    <text x="142" y="28" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="700" fill="#881313">刺破前高反杀</text>
+                    <text x="142" y="54" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" fill="#475569">警惕止损过大</text>
+                  </svg>
+                </div>
+              </td>
+              <td>高点高于前高且低点低于前低的包络 K 线；连续两根放大为双外包（oo）。横盘区外包 K 只是扩大震荡振幅。</td>
+              <td><strong>避开横盘区外包 K</strong>；仅在极值位套牢对手盘并收在极值时介入，若实体过大必须缩仓或等回踩。</td>
+            </tr>
+
+            <!-- V7: Micro Double Top / Bottom -->
+            <tr data-type="visual" data-cat="bar">
+              <td>
+                <span class="term-zh">微型双顶 / 微型双底</span>
+                <span class="term-en">Micro Double Top / Bottom</span>
+                <div class="tag-row"><span class="tag-cat">微观信号</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="微型双顶图解">
+                    <line x1="32" y1="22" x2="148" y2="22" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <line x1="56" y1="22" x2="56" y2="68" stroke="#0F766E" stroke-width="2"/><rect x="50" y="24" width="12" height="38" fill="#0F766E"/>
+                    <line x1="88" y1="22" x2="88" y2="66" stroke="#B91C1C" stroke-width="2"/><rect x="82" y="24" width="12" height="36" fill="#B91C1C"/>
+                    <text x="134" y="16" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="700" fill="#881313">连续两K高点齐平</text>
+                    <text x="136" y="48" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" fill="#475569">强趋势=单K牛旗</text>
+                    <text x="136" y="64" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" fill="#881313">阻力位=小型反转</text>
+                  </svg>
+                </div>
+              </td>
+              <td>高点（或低点）处于或近乎处于同一价位的连续两根 K 线，通常是小周期标准双顶/双底的微缩分形。</td>
+              <td>急速上涨中可视为单 K 牛旗（高点上方 1 tick 顺势买）；出现在阻力位或通道上轨则是绝大多数空头反转的起点。</td>
+            </tr>
+
+            <!-- V8: Shaved Body -->
+            <tr data-type="visual" data-cat="bar">
+              <td>
+                <span class="term-zh">光 K 线</span>
+                <span class="term-en">Shaved Body</span>
+                <div class="tag-row"><span class="tag-cat">微观信号</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="光K线图解">
+                    <rect x="44" y="16" width="16" height="54" fill="#0F766E"/>
+                    <rect x="82" y="14" width="16" height="56" fill="#B91C1C"/>
+                    <text x="52" y="81" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="600" fill="#0D4F4B">光头光脚阳</text>
+                    <text x="90" y="81" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="600" fill="#881313">光头光脚阴</text>
+                    <text x="142" y="42" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" fill="#334155">全程单边控盘</text>
+                  </svg>
+                </div>
+              </td>
+              <td>一端或两端几乎没有影线的饱满趋势 K 线（光头无上影、光脚无下影），表示买/卖盘自始至终主导该周期。</td>
+              <td>仅在强劲趋势中作为顺势建仓信号（收盘市价或极值外 1 tick 跟进）；震荡区间的孤立光 K 线不要追。</td>
+            </tr>
+
+            <!-- V9: MA Gap Bar / 20MA Gap -->
+            <tr data-type="visual" data-cat="count">
+              <td>
+                <span class="term-zh">均线缺口 K（含 20 根缺口）</span>
+                <span class="term-en">MA Gap Bar / 20 MA Gap Bars</span>
+                <div class="tag-row"><span class="tag-cat">计数与突破</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="均线缺口K线图解">
+                    <path d="M 10 64 Q 82 40 172 30" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+                    <text x="168" y="24" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#0F766E">20EMA</text>
+                    <line x1="30" y1="22" x2="30" y2="48" stroke="#0F766E" stroke-width="1.8"/><rect x="26" y="26" width="8" height="18" fill="#0F766E"/>
+                    <line x1="56" y1="14" x2="56" y2="38" stroke="#0F766E" stroke-width="1.8"/><rect x="52" y="18" width="8" height="16" fill="#0F766E"/>
+                    <!-- MA Gap Bar completely below EMA -->
+                    <line x1="92" y1="48" x2="92" y2="76" stroke="#B91C1C" stroke-width="2"/><rect x="88" y="52" width="8" height="20" fill="#B91C1C"/>
+                    <text x="92" y="84" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="700" fill="#881313">完全脱离均线</text>
+                    <!-- Final leg test -->
+                    <polyline points="104,60 138,16 164,34" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="3 2"/>
+                    <text x="144" y="58" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" fill="#0D4F4B">测前高末波</text>
+                  </svg>
+                </div>
+              </td>
+              <td>整根 K 线与 20EMA 之间留出空白（如强升势回调中出现高点完全低于均线的 K 线）；若连续 20+ 根 K 线未碰均线后首次回踩，指向性极强。</td>
+              <td>强趋势首次均线缺口 K 往往触发<strong>最后一波测试前高/前低</strong>；若二次测试形成双顶/高点下降，则准备迎接趋势反转。</td>
+            </tr>
+
+            <!-- V10: Measuring Gap & Measured Move -->
+            <tr data-type="visual" data-cat="count">
+              <td>
+                <span class="term-zh">测量缺口与等距运动</span>
+                <span class="term-en">Measuring Gap &amp; Measured Move</span>
+                <div class="tag-row"><span class="tag-cat">计数与突破</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="测量缺口与等距运动图解">
+                    <line x1="16" y1="60" x2="112" y2="60" stroke="#475569" stroke-width="1" stroke-dasharray="2 2"/>
+                    <rect x="64" y="42" width="46" height="18" fill="#F1F5F9" stroke="#0F766E" stroke-width="1" stroke-dasharray="2 2"/>
+                    <text x="87" y="54" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9" font-weight="700" fill="#0D4F4B">测量缺口</text>
+                    <polyline points="20,76 46,60 66,30 88,42 132,12" fill="none" stroke="#0F766E" stroke-width="2"/>
+                    <line x1="146" y1="76" x2="146" y2="44" stroke="#0F172A" stroke-width="1.2"/>
+                    <line x1="146" y1="42" x2="146" y2="12" stroke="#0F766E" stroke-width="1.2"/>
+                    <text x="162" y="62" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#0F172A">1x</text>
+                    <text x="162" y="28" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#0D4F4B">1x</text>
+                  </svg>
+                </div>
+              </td>
+              <td>突破点与首次回调极值之间未重叠的空白即测量缺口，常位于整段行情的 50% 中点，驱动价格走完与前段等高的 1:1 等距运动。</td>
+              <td>程序化算法最常用的止盈磁力位：价格逼近 1:1 等距目标时主动分批止盈，严禁在目标位正下方追单。</td>
+            </tr>
+
+            <!-- V11: Breakout Pullback -->
+            <tr data-type="visual" data-cat="count">
+              <td>
+                <span class="term-zh">突破回调</span>
+                <span class="term-en">Breakout Pullback (BP)</span>
+                <div class="tag-row"><span class="tag-cat">计数与突破</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="突破回调图解">
+                    <line x1="12" y1="54" x2="168" y2="54" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <polyline points="20,74 44,56 64,24 94,52 138,16" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+                    <circle cx="94" cy="52" r="3.5" fill="#0D4F4B"/>
+                    <text x="94" y="70" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="700" fill="#0D4F4B">浅回踩 (1–5K)</text>
+                  </svg>
+                </div>
+              </td>
+              <td>突破关键价位后的小幅回撤（通常 1–5 根 K 线），未深幅跌回原区间内部即恢复原突破方向。</td>
+              <td>错过第一波急速突破后的最佳二次上车点；若回踩未触及突破点即拉起，说明趋势极强。</td>
+            </tr>
+
+            <!-- V12: Failed Failure -->
+            <tr data-type="visual" data-cat="count">
+              <td>
+                <span class="term-zh">失败的假突破</span>
+                <span class="term-en">Failed Failure</span>
+                <div class="tag-row"><span class="tag-cat">计数与突破</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="失败的假突破图解">
+                    <line x1="12" y1="56" x2="168" y2="56" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <line x1="42" y1="30" x2="42" y2="66" stroke="#0F766E" stroke-width="2"/><rect x="37" y="34" width="10" height="28" fill="#0F766E"/>
+                    <line x1="72" y1="26" x2="72" y2="54" stroke="#B91C1C" stroke-width="2"/><rect x="67" y="30" width="10" height="20" fill="#B91C1C"/>
+                    <text x="72" y="72" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9" fill="#881313">诱空</text>
+                    <line x1="104" y1="14" x2="104" y2="52" stroke="#0F766E" stroke-width="2.2"/><rect x="99" y="18" width="10" height="30" fill="#0F766E"/>
+                    <text x="144" y="32" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="700" fill="#0D4F4B">反杀套牢空头</text>
+                  </svg>
+                </div>
+              </td>
+              <td>看似突破失败并出现反向信号，但 1–3 根 K 线内反转迅速夭折，价格重新朝原突破方向加速。</td>
+              <td>因为套牢了一批提前抄顶/抄底的逆势盘，其止损单会变成顺势燃料，属于可靠性极高的二次入场信号。</td>
+            </tr>
+
+            <!-- V13: Barbwire -->
+            <tr data-type="visual" data-cat="trap">
+              <td>
+                <span class="term-zh">铁丝网</span>
+                <span class="term-en">Barbwire</span>
+                <div class="tag-row"><span class="tag-cat warn">陷阱与衰竭</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="铁丝网陷阱图解">
+                    <rect x="24" y="12" width="132" height="62" fill="#F1F5F9" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <line x1="46" y1="18" x2="46" y2="68" stroke="#334155" stroke-width="1.6"/><rect x="42" y="38" width="8" height="12" fill="#0F766E"/>
+                    <line x1="74" y1="16" x2="74" y2="70" stroke="#334155" stroke-width="1.6"/><rect x="70" y="42" width="8" height="4" fill="#0F172A"/>
+                    <line x1="102" y1="20" x2="102" y2="66" stroke="#334155" stroke-width="1.6"/><rect x="98" y="34" width="8" height="14" fill="#B91C1C"/>
+                    <line x1="130" y1="16" x2="130" y2="70" stroke="#334155" stroke-width="1.6"/><rect x="126" y="41" width="8" height="4" fill="#0F172A"/>
+                  </svg>
+                </div>
+              </td>
+              <td>由 3 根及以上高度重叠、含至少 1 根十字星且上下影线较长的 K 线组成的窄幅横盘区，常贴近走平的 20EMA。</td>
+              <td><strong>绝对禁区：严禁在铁丝网内部挂突破单</strong>；要么彻底空仓跳过，要么只等假突破边界失败后做反向刮头皮。</td>
+            </tr>
+
+            <!-- V14: Final Flag -->
+            <tr data-type="visual" data-cat="trap">
+              <td>
+                <span class="term-zh">末端旗形</span>
+                <span class="term-en">Final Flag</span>
+                <div class="tag-row"><span class="tag-cat warn">陷阱与衰竭</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="末端旗形图解">
+                    <polyline points="14,76 54,32" fill="none" stroke="#0F766E" stroke-width="2"/>
+                    <rect x="56" y="28" width="44" height="22" fill="#F1F5F9" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="2 2"/>
+                    <line x1="68" y1="32" x2="68" y2="46" stroke="#334155" stroke-width="1.6"/><rect x="65" y="35" width="6" height="8" fill="#B91C1C"/>
+                    <line x1="86" y1="31" x2="86" y2="46" stroke="#334155" stroke-width="1.6"/><rect x="83" y="35" width="6" height="7" fill="#0F766E"/>
+                    <line x1="114" y1="14" x2="114" y2="38" stroke="#0F766E" stroke-width="1.8"/><rect x="110" y="18" width="8" height="16" fill="#0F766E"/>
+                    <line x1="136" y1="20" x2="136" y2="68" stroke="#B91C1C" stroke-width="2.2"/><rect x="132" y="24" width="8" height="40" fill="#B91C1C"/>
+                    <text x="78" y="66" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="700" fill="#881313">20+K后水平停顿</text>
+                  </svg>
+                </div>
+              </td>
+              <td>漫长趋势（20+ 根 K 线）末期、紧邻强阻力或等距目标位出现的水平窄幅停顿（常为单 K 或 ii），其突破往往在 1–5 根 K 线内失败。</td>
+              <td>多单借向上突破趁机锁定利润，绝不追高；一旦价格迅速跌回旗形内部，准备布局反向波段空单。</td>
+            </tr>
+
+            <!-- V15: Vacuum & Overshoot -->
+            <tr data-type="visual" data-cat="trap">
+              <td>
+                <span class="term-zh">真空效应与过靶</span>
+                <span class="term-en">Vacuum Effect &amp; Overshoot</span>
+                <div class="tag-row"><span class="tag-cat warn">陷阱与衰竭</span></div>
+              </td>
+              <td>
+                <div class="mini-svg-wrap">
+                  <svg viewBox="0 0 180 86" role="img" aria-label="真空效应与过靶图解">
+                    <line x1="14" y1="54" x2="164" y2="24" stroke="#0F172A" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <line x1="18" y1="80" x2="168" y2="50" stroke="#0F172A" stroke-width="1.2"/>
+                    <polyline points="22,74 52,50 68,64 98,42" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+                    <!-- Big vacuum bar overshooting top line -->
+                    <line x1="116" y1="10" x2="116" y2="48" stroke="#0F766E" stroke-width="2.2"/><rect x="111" y="14" width="10" height="30" fill="#0F766E"/>
+                    <line x1="138" y1="16" x2="138" y2="68" stroke="#B91C1C" stroke-width="2.2"/><rect x="133" y="20" width="10" height="44" fill="#B91C1C"/>
+                    <text x="72" y="24" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="700" fill="#881313">大阳真空刺穿通道</text>
+                  </svg>
+                </div>
+              </td>
+              <td>强势对手盘预判价格必达磁力位而暂时停手，导致价格拉出巨大 K 线加速冲向并刺穿通道线（过靶），到位后对手盘集中反杀。</td>
+              <td>抵近通道边界或强阻力的大实体 K 线<strong>切忌追单</strong>；一旦出现反转 K 线或跌回通道内，目标直指通道另一侧。</td>
+            </tr>
+
+            <!-- ==================== TEXT-ONLY CONCEPTUAL ENTRIES (10) ==================== -->
+
+            <!-- T1: Always In -->
+            <tr data-type="text" data-cat="state">
+              <td>
+                <span class="term-zh">始终入场</span>
+                <span class="term-en">Always In (AIL / AIS)</span>
+                <div class="tag-row"><span class="tag-cat text-only">纯文字概念</span></div>
+              </td>
+              <td><div class="concept-badge">核心方向定性原则<br>（无固定单一形态）</div></td>
+              <td>如果此刻必须强制持仓（非多即空）且对方向充满信心，市场所处的单边主导状态；通常由强势突破或连续趋势 K 线确立。</td>
+              <td>确认 AIL 后只做多或空仓，严禁逆势摸顶；错过第一波时用减仓市价进场或等浅回调上车。</td>
+            </tr>
+
+            <!-- T2: Fractal & Nesting -->
+            <tr data-type="text" data-cat="state">
+              <td>
+                <span class="term-zh">分形与嵌套</span>
+                <span class="term-en">Fractal &amp; Nesting</span>
+                <div class="tag-row"><span class="tag-cat text-only">纯文字概念</span></div>
+              </td>
+              <td><div class="concept-badge">跨周期底层公理<br>（纯逻辑认知）</div></td>
+              <td>任何周期的形态都是大周期的微缩版、小周期的标准版；大形态内部常嵌套同类型小形态（如头肩顶右肩嵌小双顶）。</td>
+              <td>专注单一交易周期（如 5m 图），通过 K 线重叠度与实体推演大周期结构，避免频繁切图导致决策混乱。</td>
+            </tr>
+
+            <!-- T3: Signal / Entry / Follow-through Bar -->
+            <tr data-type="text" data-cat="bar">
+              <td>
+                <span class="term-zh">信号 K / 入场 K / 后续 K</span>
+                <span class="term-en">Signal / Entry / Follow-through</span>
+                <div class="tag-row"><span class="tag-cat text-only">纯文字概念</span></div>
+              </td>
+              <td><div class="concept-badge">三步执行时间链<br>（K 线角色分工）</div></td>
+              <td>信号 K 给出挂单锚点；入场 K 触发止损单成交；后续 K 验证动能是否延续。三者共同决定一笔交易的胜率演变。</td>
+              <td>若入场 K 或后续 K 收出强反向实体或长十字星，说明突破乏力，应立即收紧止损或保本离场。</td>
+            </tr>
+
+            <!-- T4: Second Entry -->
+            <tr data-type="text" data-cat="count">
+              <td>
+                <span class="term-zh">二次入场点</span>
+                <span class="term-en">Second Entry</span>
+                <div class="tag-row"><span class="tag-cat text-only">纯文字概念</span></div>
+              </td>
+              <td><div class="concept-badge">高胜率过滤法则<br>（行为节奏锚点）</div></td>
+              <td>初次入场信号出现数根 K 线后，基于相同逻辑再次出现的第二次确认信号（市场极其偏爱做两次尝试）。</td>
+              <td>逆势或区间边界交易的黄金铁律：<strong>放弃第一次信号，耐心等待二次入场</strong>，可直接过滤 70% 假反转。</td>
+            </tr>
+
+            <!-- T5: Breakout Mode -->
+            <tr data-type="text" data-cat="state">
+              <td>
+                <span class="term-zh">突破模式</span>
+                <span class="term-en">Breakout Mode (BOM)</span>
+                <div class="tag-row"><span class="tag-cat text-only">纯文字概念</span></div>
+              </td>
+              <td><div class="concept-badge">多空 50/50 均衡态<br>（常见于开盘/收敛）</div></td>
+              <td>多空力量极度均衡、随时可能向上或向下爆发的状态（如开盘窄幅区间、三角形末端、连续 ii）。</td>
+              <td>不在区间中间赌方向；在上下边界外挂双向止损单，或等待强实体突破 + 后续 K 确认后再介入。</td>
+            </tr>
+
+            <!-- T6: Trending Closes / Swings -->
+            <tr data-type="text" data-cat="state">
+              <td>
+                <span class="term-zh">趋势性收盘 / 摆动</span>
+                <span class="term-en">Trending Closes / Swings</span>
+                <div class="tag-row"><span class="tag-cat text-only">纯文字概念</span></div>
+              </td>
+              <td><div class="concept-badge">隐性买/卖压读数<br>（连续收盘特征）</div></td>
+              <td>连续 3 根以上 K 线收盘价步步抬高（或降低），或 3 段以上摆动高低点呈阶梯式同向推进。</td>
+              <td>哪怕单根 K 线实体很小，连续趋势性收盘也代表强势控盘，应立即放弃逆势刮头皮，改找顺势买点。</td>
+            </tr>
+
+            <!-- T7: Magnet -->
+            <tr data-type="text" data-cat="count">
+              <td>
+                <span class="term-zh">磁力位</span>
+                <span class="term-en">Magnet</span>
+                <div class="tag-row"><span class="tag-cat text-only">纯文字概念</span></div>
+              </td>
+              <td><div class="concept-badge">价格吸附目标点<br>（支撑/阻力集合）</div></td>
+              <td>能把价格强力吸引过去的关键价位，包括：20EMA、前期摆动高低点、昨日高低点、未回补缺口、等距运动目标与整数关口。</td>
+              <td>价格逼近磁力位前不要逆势阻挡（易遇真空加速）；到达磁力位后主动分批止盈并观察是否反转。</td>
+            </tr>
+
+            <!-- T8: Edge & Trader's Equation -->
+            <tr data-type="text" data-cat="state">
+              <td>
+                <span class="term-zh">先机与交易者方程</span>
+                <span class="term-en">Edge &amp; Trader's Equation</span>
+                <div class="tag-row"><span class="tag-cat text-only">纯文字概念</span></div>
+              </td>
+              <td><div class="concept-badge">数学期望底线<br>胜率×回报 &gt; 败率×风险</div></td>
+              <td>任何一笔合理交易必须满足正数学期望：<code>胜率 × 潜在回报 &gt; (1 - 胜率) × 实际风险</code>。市场充满聪明对手盘，先机通常微小而短暂。</td>
+              <td>若胜率仅 40%–50%（如逆势反转），潜在回报必须至少达到风险的 <span class="mono-val">2:1</span>；若回报仅等于风险，胜率必须高于 <span class="mono-val">60%</span>。</td>
+            </tr>
+
+            <!-- T9: Scalp vs Swing -->
+            <tr data-type="text" data-cat="state">
+              <td>
+                <span class="term-zh">刮头皮 vs 波段交易</span>
+                <span class="term-en">Scalp vs Swing</span>
+                <div class="tag-row"><span class="tag-cat text-only">纯文字概念</span></div>
+              </td>
+              <td><div class="concept-badge">两种持仓退出模式<br>（风控风格划分）</div></td>
+              <td>刮头皮追求高胜率、快速锁定小利润（常在 1–5 根 K 线内离场）；波段交易追求至少 <span class="mono-val">2:1</span> 盈亏比，容忍中途小幅回调。</td>
+              <td><strong>初学者应只做顺势波段交易</strong>（或 2R 平半仓、半仓博弈）；刮头皮需要极高胜率，新手极易“赚小钱亏大钱”。</td>
+            </tr>
+
+            <!-- T10: Fade & News -->
+            <tr data-type="text" data-cat="trap">
+              <td>
+                <span class="term-zh">逆势交易与新闻噪音</span>
+                <span class="term-en">Fade &amp; News</span>
+                <div class="tag-row"><span class="tag-cat text-only">纯文字概念</span></div>
+              </td>
+              <td><div class="concept-badge">操作纪律与心态边界<br>（剔除外部干扰）</div></td>
+              <td><strong>Fade</strong> 指逆着突破方向反向做单（赌假突破）；<strong>News</strong> 在阿布眼中是媒体为卖广告制造的无用噪音，无法提供可交易先机。</td>
+              <td>震荡区间边界可配合二次信号 Fade，强趋势中严禁 Fade；盘中彻底关闭财经新闻弹窗，一切以图表价格行为为准。</td>
+            </tr>
+
+          </tbody>
+        </table>
+        <div class="empty-state" id="emptyState">未找到匹配项，请尝试切换为“全部”或缩短关键词（如输入 <code>H2</code>、<code>通道</code>、<code>真空</code>）。</div>
+      </div>
+    </section>
+
+    <!-- 4. FULL-BLEED RAPID DIAGNOSTIC BAND -->
+    <section class="full-band">
+      <div class="band-grid">
+        <div class="band-intro">
+          <div class="eyebrow">RAPID DIAGNOSTIC · 临盘 5 秒校准</div>
+          <h2>下单前“结构 + 术语”5 问速检</h2>
+          <p>开仓前先对照第一部分的结构图谱，再用第二部分的术语做 5 项二元核对（每满足 1 项得 <span class="mono-val">+1</span> 分），彻底杜绝看错大背景。</p>
+
+          <div class="threshold-strip">
+            <div class="threshold-row">
+              <span class="accent-teal">4 – 5 分 · 结构清晰</span>
+              <span class="mono-val">按规则挂止损单执行</span>
+            </div>
+            <div class="threshold-row">
+              <strong>2 – 3 分 · 灰色地带</strong>
+              <span class="mono-val">降仓位或等二次入场</span>
+            </div>
+            <div class="threshold-row">
+              <span class="accent-red">0 – 1 分 · 陷阱/噪音</span>
+              <span class="mono-val">强制空仓，绝不强行交易</span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="band-steps">
+          <li><strong>归类大结构了吗？</strong> 当前属于 6 大结构中的哪一种（急速与通道 / 微型通道 / 楔形 / 趋势区间 / 缩梯）？</li>
+          <li><strong>方向符合“始终入场”吗？</strong> 我是在顺着 Always In 方向做波段，还是在强趋势里手痒逆势 Fade？</li>
+          <li><strong>回调计数或确认到位了吗？</strong> 当前是顺势 <span class="mono-val">H2 / L2</span>、突破回调，还是有趋势线突破配合的二次入场？</li>
+          <li><strong>排除了三大绞肉机吗？</strong> 信号是否避开了 <span class="mono-val">3+</span> 根重叠的铁丝网、漫长趋势末端的末端旗形，以及抵近通道上轨的真空大阳线？</li>
+          <li><strong>满足交易者方程吗？</strong> 止损放在合理结构外侧后，到最近磁力位或 1:1 等距目标的空间是否覆盖至少 <span class="mono-val">1.5–2</span> 倍止损？</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. DELIBERATE PRACTICE SCHEDULE -->
+    <section class="sec-s">
+      <div class="measure">
+        <h2>4 周图谱与术语内化刻意练习表</h2>
+        <p>把这页当成历史图表复盘的“标准标签库”，每周攻克 1 组，用 28 天把文字和示意图变成盘中 3 秒条件反射。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="open-table">
+          <thead>
+            <tr>
+              <th style="width: 14%;">周期</th>
+              <th style="width: 24%;">本周核心模块</th>
+              <th style="width: 38%;">历史 5 分钟图复盘任务（每日 20 分钟）</th>
+              <th style="width: 24%;">过关验收标准</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono-val">WEEK 01</span></td>
+              <td><strong>6 大关键结构打标</strong><br>急速与通道 / 微型通道 / 趋势区间</td>
+              <td>打开任意 3 天历史 5m 图，用矩形和斜线框出当天的核心结构，重点标出“通道起点是否被回测”与“首次破微型通道是否失败”。</td>
+              <td>10 秒内能给任意历史走势贴上结构标签，不再把上升通道当成单边逼空。</td>
+            </tr>
+            <tr>
+              <td><span class="mono-val">WEEK 02</span></td>
+              <td><strong>微观信号 K 盲测</strong><br>反转 K / 双 K 反转 / ii / ioi / 外包 K</td>
+              <td>逐根遮挡 K 线回放，圈出所有带图微观信号，重点检验每一笔入场后有没有出现合格的“后续 K 线”。</td>
+              <td>养成在双 K 反转共同极值外挂单的肌肉记忆，主动放弃横盘区外包 K。</td>
+            </tr>
+            <tr>
+              <td><span class="mono-val">WEEK 03</span></td>
+              <td><strong>计数与目标测算</strong><br>H1–H4 / 均线缺口 / 测量缺口 MM</td>
+              <td>在 20EMA 回调中手动画出 H1/H2/H3 计数，并画出突破后的 1:1 等距目标线，统计价格抵达等距位的反应。</td>
+              <td>能精准区分一段式回调与两段式回调，止盈有清晰磁力锚点而非凭感觉平仓。</td>
+            </tr>
+            <tr>
+              <td><span class="mono-val">WEEK 04</span></td>
+              <td><strong>陷阱归因复盘</strong><br>铁丝网 / 末端旗形 / 缩梯 / 真空</td>
+              <td>调出自己过去 20 笔亏损交割单，用这 4 个陷阱标签逐笔归因，标出当初如果执行 5 问速检能否避开。</td>
+              <td>盘前能提前圈出铁丝网禁区与真空过靶位，低质量手痒单减少 50% 以上。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. PULL QUOTE -->
+    <blockquote class="pull-quote">
+      <div class="pull-quote-inner">
+        <p>“形态的具体名称并不重要，重要的是它能让你瞬间看懂多空谁正被套牢、谁掌握着控制权，以及接下来哪种演变的概率更高。”</p>
+        <footer>—— Al Brooks《高级趋势技术分析》术语表与结构篇核心提炼</footer>
+      </div>
+    </blockquote>
+
+    <!-- 7. SOURCE NOTE -->
+    <section class="source-sec">
+      <h2>参考资料与体系锚点</h2>
+      <ol class="source-list">
+        <li>Al Brooks，《高级趋势技术分析：价格行为交易系统之趋势分析》，原著《术语表》（pp. 381–396）。</li>
+        <li>Al Brooks，《高级趋势技术分析》，第一篇（K 线信号与计数）、第二篇（趋势线、通道与微型通道）、第四篇（急速与通道、趋势性交易区间、楼梯与缩梯形态）。</li>
+      </ol>
+    </section>
+
+  </div>
+
+  <!-- Self-Contained Vanilla JS for Instant Filtering & Search -->
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const searchInput = document.getElementById('glossarySearch');
+      const rows = Array.from(document.querySelectorAll('#glossaryTable tbody tr'));
+      const emptyState = document.getElementById('emptyState');
+      let activeFilter = 'all';
+
+      function applyFilter() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+          const type = row.getAttribute('data-type');
+          const cat = row.getAttribute('data-cat');
+          const filterMatch =
+            activeFilter === 'all' ||
+            activeFilter === type ||
+            activeFilter === cat;
+          const textMatch = !q || row.textContent.toLowerCase().includes(q);
+
+          if (filterMatch && textMatch) {
+            row.style.display = '';
+            visibleCount++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
