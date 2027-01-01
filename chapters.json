@@ -1,5 +1,13 @@
 [
   {
+    "id": "00-glossary",
+    "num": "00",
+    "category": "市场结构",
+    "title": "核心结构图谱与高频术语表",
+    "summary": "先用 6 大关键结构图谱立骨架，再用 15 张形态图解 + 10 项纯文字概念构建可实时检索的阿布价格行为速查词典。",
+    "file": "chapters/00-glossary.html"
+  },
+  {
     "id": "01-market-states",
     "num": "01",
     "category": "市场结构",
